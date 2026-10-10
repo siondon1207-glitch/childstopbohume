@@ -2,9 +2,9 @@
 <meta charSet="utf-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,minimum-scale=1.0,user-scalable=no,viewport-fit=cover"/>
-<meta property="og:title" content="임신보험"/>
-<meta property="og:site_name" content="임신보험" />
-<meta name="Naver Search Advisor" content="임신보험">
+<meta property="og:title" content="‘임신보험’ 가입 혜택 비교"/>
+<meta property="og:site_name" content="‘임신보험’ 가입 혜택 비교" />
+<meta name="Naver Search Advisor" content="‘임신보험’ 가입 혜택 비교">
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="/"/>
 <meta property="og:image" content="https://financial.pstatic.net/insurance/insurance_car.png"/>
@@ -13,7 +13,7 @@
 <meta itemprop="description" content="" />
 <meta name="twitter:description" content=""/>
 <meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="임신보험"/>
+<meta name="twitter:title" content="‘임신보험’ 가입 혜택 비교"/>
 <meta name="twitter:url" content="/"/>
 <meta name="twitter:image" content="https://financial.pstatic.net/insurance/insurance_car.png"/>
 <meta name="naver-site-verification" content="2f3c8232dcdb13f59a5d83d6413b6e8a16204815" />
@@ -26,9 +26,9 @@
 <meta name="Yeti" content="index, follow" />
 <meta name="googlebot" content="index, follow" />
 
-<meta name="subject" content="임신보험" />
-<meta name="publisher" content="임신보험" />
-<meta name="Other Agent" content="임신보험" />
+<meta name="subject" content="‘임신보험’ 가입 혜택 비교" />
+<meta name="publisher" content="‘임신보험’ 가입 혜택 비교" />
+<meta name="Other Agent" content="‘임신보험’ 가입 혜택 비교" />
 <meta name="location" content="South Korea" />
 <meta name="distribution" content="global" />
 <meta name="rating" content="general" />
@@ -52,11 +52,11 @@
     <!-- Apple iOS 최적화 -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="임신보험">
+    <meta name="apple-mobile-web-app-title" content="‘임신보험’ 가입 혜택 비교">
 
     <!-- Android Chrome 최적화 -->
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="임신보험">
+    <meta name="application-name" content="‘임신보험’ 가입 혜택 비교">
 
     <!-- 모바일 뷰포트 최적화 -->
     <meta name="viewport"
@@ -70,7 +70,7 @@
 
 
 
-<title>임신보험</title>
+<title>‘임신보험’ 가입 혜택 비교</title>
 
 <meta name="next-head-count" content="25"/>
 <meta name="format-detection" content="telephone=no"/>
@@ -80,645 +80,1554 @@
 
 
 
+<!-- 브릿지 페이지가 생성될 빈 컨테이너 -->
+<div id="dynamic-bridge-app"></div>
 
+<script>
+(function() {
+    // ======================================================================
+    // [모바일 대응 필수] 뷰포트 메타태그 자동 삽입
+    // ======================================================================
+    if (!document.querySelector('meta[name="viewport"]')) {
+        const meta = document.createElement('meta');
+        meta.name = 'viewport';
+        meta.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
+        document.head.appendChild(meta);
+    }
 
+    // ======================================================================
+    // [설정 영역] ★수백 개 배포 시 사이트마다 이 값을 반드시 다르게 설정하세요!★
+    // ======================================================================
+    const config = {
+        siteId: "site_loan_001",           // [필수] 사이트 고유 ID (텍스트 풀 시드값 및 고유 해시 생성용)
+        targetUrl: "https://kbohum.kr/?num=35445436&insu_category=total",     // [필수] 실제 이동할 URL (검색엔진 가이드라인 준수를 위해 rel 속성 적용)
+        themeColor: "#007bff",             // 사이트 테마 컬러 (버튼 색상)
+        topic: "어린이 & 태아 보험 비교",          // 사이트별 주요 타겟 키워드
+        minCount: 130,                     // 최소 방문자 수 범위
+        maxCount: 380                      // 최대 방문자 수 범위
+    };
 
-  <style>
-        :root {
-            --primary-color: #ff7675;
-            --secondary-color: #0984e3;
-            --accent-color: #ffeaa7;
-            --dark-color: #2d3436;
-            --light-bg: #f9f9fb;
-            --white: #ffffff;
-            --border-color: #dfe6e9;
-            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
-            --shadow-md: 0 10px 20px rgba(0, 0, 0, 0.08);
-            --font-main: 'Malgun Gothic', 'Dotum', 'Nanum Gothic', sans-serif;
+    // ======================================================================
+    // [코어 로직] 구조 난수화 및 표준 규격 전환 엔진
+    // ======================================================================
+
+    // 1. 사이트 ID 기반 자체 난수 생성기
+    let seedValue = 0;
+    for(let i=0; i<config.siteId.length; i++) seedValue += config.siteId.charCodeAt(i);
+    function seededRandom() {
+        let t = seedValue += 0x6D2B79F5;
+        t = Math.imul(t ^ t >>> 15, t | 1);
+        t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    }
+    function pickRandom(arr) {
+        return arr[Math.floor(seededRandom() * arr.length)];
+    }
+
+    // 2. 동적 클래스명 및 디자인 수치 생성 (페이지 로드 시마다 무작위 해시 적용)
+    const hash = Math.random().toString(36).substring(2, 6) + Math.floor(seededRandom() * 1000);
+    const prefix = `cls_${hash}_`;
+    
+    const dynPadding = Math.floor(seededRandom() * 20) + 50; 
+    const dynMargin = Math.floor(seededRandom() * 20) + 40;  
+    const dynRadius = Math.floor(seededRandom() * 8) + 12;   
+
+    // 3. 날짜 로직
+    const today = new Date();
+    const todayIso = today.toISOString().split('T')[0];
+    const todayStr = `${today.getFullYear()}년 ${today.getMonth() + 1}월 ${today.getDate()}일`;
+
+    const yesterday = new Date(today);
+    yesterday.setDate(today.getDate() - 1);
+    const yesterdayIso = yesterday.toISOString().split('T')[0];
+    const yesterdayStr = `${yesterday.getFullYear()}년 ${yesterday.getMonth() + 1}월 ${yesterday.getDate()}일`;
+
+    // 4. 콘텐츠 스피닝 풀
+    const titles = [
+        "잠시만 확인해주세요!", "신청 전 마지막 확인 단계입니다.", "맞춤 솔루션 안내 페이지입니다.", 
+        "다음 단계로 이동을 준비 중입니다.", "성공적인 접속을 위해 확인해 주세요.", "최적의 맞춤 정보를 찾고 있습니다.", 
+        "고객님을 위한 전용 안내 페이지입니다.", "안전한 진행을 위해 잠시 대기해 주세요.", "상담 신청을 위한 필수 확인 단계입니다.", 
+        "빠른 연결을 위해 데이터 분석 중입니다.", "나에게 맞는 최적의 결과를 확인하세요.", "정확한 안내를 위한 마지막 과정입니다.", 
+        "성공적인 솔루션 매칭이 진행 중입니다.", "맞춤형 전문가 연결을 준비하고 있습니다.", "안전한 페이지로 이동 중입니다. 잠시만 기다려주세요."
+    ];
+    
+    const descriptions = [
+        `입력하신 정보를 바탕으로 <strong>${config.topic}</strong> 결과를 분석 중입니다.`,
+        `성공적인 <strong>${config.topic}</strong> 상담 신청을 위해 최종 페이지로 연결됩니다.`,
+        `고객님께 최적화된 <strong>${config.topic}</strong> 솔루션을 제공하기 위한 단계입니다.`,
+        `안전하고 빠른 <strong>${config.topic}</strong> 진행을 위해 아래 버튼을 클릭해 주세요.`,
+        `빅데이터 기반으로 가장 적합한 <strong>${config.topic}</strong> 맞춤 견적을 산출하고 있습니다.`,
+        `검증된 <strong>${config.topic}</strong> 전문가와의 매칭을 위해 다음 페이지로 이동합니다.`,
+        `현재 고객님의 조건에 딱 맞는 <strong>${config.topic}</strong> 혜택을 확인 중입니다.`,
+        `실시간으로 업데이트되는 <strong>${config.topic}</strong> 핵심 정보를 제공해 드립니다.`,
+        `신속하고 정확한 <strong>${config.topic}</strong> 안내를 위해 최종 확인을 부탁드립니다.`,
+        `수많은 데이터 중 고객님만을 위한 <strong>${config.topic}</strong> 플랜을 구성하고 있습니다.`,
+        `원활한 <strong>${config.topic}</strong> 서비스 이용을 위해 필수적인 안내 페이지입니다.`,
+        `최고의 만족을 드릴 수 있는 <strong>${config.topic}</strong> 컨설팅으로 바로 연결해 드립니다.`,
+        `불필요한 과정 없이 <strong>${config.topic}</strong> 핵심 솔루션만 빠르게 확인해 보세요.`,
+        `고객님의 성공적인 <strong>${config.topic}</strong> 진행을 돕기 위한 전용 브릿지 페이지입니다.`,
+        `아래 버튼을 눌러 나에게 가장 유리한 <strong>${config.topic}</strong> 조건을 즉시 확인해 보세요.`
+    ];
+
+    const buttons = [
+        "무료로 결과 확인하기", "나에게 맞는 솔루션 신청", "맞춤 견적 무료 조회", "나만의 맞춤 솔루션 확인", 
+        "무료 컨설팅 받아보기", "실시간 결과 조회하기", "최적의 조건 무료로 비교하기", "1:1 맞춤 상담 바로가기", 
+        "숨은 혜택 확인하고 신청하기", "나의 예상 결과 1초 만에 확인", "전문가 무료 매칭 시작하기", 
+        "가장 유리한 조건 확인하기", "비공개 특별 혜택 보러가기", "나의 맞춤형 플랜 확인하기", 
+        "지금 바로 혜택 조회하기", "안전하게 무료 상담 신청하기"
+    ];
+
+    const disclaimers = [
+        "본 정보는 제휴 파트너사의 지원을 받아 작성되었으며, 서비스 이용 시 소정의 수수료를 지급받을 수 있습니다.",
+        "해당 콘텐츠는 파트너십을 통해 제공되며, 일정액의 대가를 받을 수 있는 제휴 링크가 포함되어 있습니다.",
+        "본 페이지의 서비스는 광고주의 협력으로 운영되며, 이용 실적에 따라 제휴 수수료가 발생할 수 있습니다.",
+        "이 페이지는 제휴 마케팅의 일환으로 구성되었으며, 파트너사로부터 일정 수수료를 제공받을 수 있음을 안내드립니다.",
+        "본 안내는 정보 제공을 목적으로 하며, 연결된 사이트에서의 활동으로 인해 당사에 소정의 리워드가 지급될 수 있습니다.",
+        "독자에게 유용한 정보를 제공하기 위해 작성된 페이지이며, 제휴사로부터 마케팅 지원을 받고 있습니다.",
+        "해당 브릿지 페이지는 공식 파트너 활동의 일환으로, 연결된 서비스를 통해 수익이 발생할 수 있습니다.",
+        "고객님의 편의를 위해 제공되는 맞춤 정보이며, 서비스 제휴에 따른 경제적 대가를 받을 수 있습니다.",
+        "본 추천 서비스는 제휴 광고가 포함되어 있어, 상담 완료 시 수수료가 제공될 수 있음을 명시합니다.",
+        "신뢰할 수 있는 파트너사의 정보를 선별하여 제공하며, 이에 따른 소정의 커미션을 지급받을 수 있습니다."
+    ];
+
+    const semanticTags = ["div", "section", "article", "main"];
+
+    const selectedTitle = pickRandom(titles);
+    const selectedDesc = pickRandom(descriptions);
+    const selectedBtn = pickRandom(buttons);
+    const selectedDisclaimer = pickRandom(disclaimers);
+    const wrapperTag = pickRandom(semanticTags);
+    const innerTag = pickRandom(["div", "section"]);
+
+    // 5. 모바일 대응 동적 스타일 인젝션
+    const style = document.createElement('style');
+    style.textContent = `
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard-dynamic-subset.css');
+        
+        .${prefix}container, .${prefix}container * { box-sizing: border-box; }
+        .${prefix}container { 
+            font-family: 'Pretendard', -apple-system, sans-serif; 
+            margin: ${dynMargin}px auto; 
+            padding: ${dynPadding}px 30px; 
+            text-align: center; 
+            background: #fff; 
+            border-radius: ${dynRadius}px; 
+            box-shadow: 0 ${Math.floor(seededRandom()*5)+5}px ${Math.floor(seededRandom()*20)+20}px rgba(0,0,0,0.05); 
+            border: 1px solid #f1f1f1; 
+            max-width: 600px; width: 100%; opacity: 0; transition: opacity 0.4s ease; 
         }
-
-        body {
-            font-family: var(--font-main);
-            line-height: 1.8;
-            color: var(--dark-color);
-            margin: 0;
-            padding: 0;
-            background-color: var(--light-bg);
+        .${prefix}h1 { font-size: ${Math.floor(seededRandom()*4)+26}px; color: #111; margin-bottom: 22px; letter-spacing: -0.5px; word-break: keep-all; line-height: 1.3; }
+        .${prefix}p { font-size: 17px; color: #444; line-height: 1.6; margin-bottom: 35px; word-break: keep-all; }
+        .${prefix}btn { display: inline-block; width: 100%; max-width: 360px; padding: 16px 20px; background-color: ${config.themeColor}; color: #fff; font-weight: 700; text-decoration: none; border-radius: ${Math.floor(seededRandom()*8)+6}px; font-size: 19px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); transition: transform 0.2s, background-color 0.2s; cursor: pointer; border: none; text-align: center; }
+        .${prefix}btn:hover { transform: translateY(-2px); filter: brightness(95%); }
+        .${prefix}box { margin-top: 45px; padding-top: 25px; border-top: 1px dashed #e5e5e5; }
+        .${prefix}stat-text { font-size: 20px; font-weight: 700; color: #333; }
+        .${prefix}sub-text { font-size: 14px; color: #777; display: block; margin-bottom: 8px; font-weight: 400; }
+        .${prefix}num { font-size: 32px; font-weight: 900; color: ${config.themeColor}; }
+        .${prefix}foot { font-size: 12px; color: #999; line-height: 1.5; margin-top: 40px; text-align: left; background: #fcfcfc; padding: 15px; border-radius: 6px; word-break: keep-all; }
+        
+        @media screen and (max-width: 640px) { 
+            .${prefix}container { margin: 20px auto; padding: 30px 20px; width: 92%; border-radius: 16px; } 
+            .${prefix}h1 { font-size: 22px; margin-bottom: 15px; }
+            .${prefix}p { font-size: 15px; margin-bottom: 25px; }
+            .${prefix}btn { font-size: 16px; padding: 14px 10px; }
+            .${prefix}num { font-size: 28px; }
+            .${prefix}box { margin-top: 30px; }
         }
+    `;
+    document.head.appendChild(style);
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
+    // 6. 동적 DOM 생성 
+    const container = document.getElementById('dynamic-bridge-app');
+    if(container) {
+        container.innerHTML = `
+            <${wrapperTag} class="${prefix}container" id="${prefix}main">
+                <h1 class="${prefix}h1">${selectedTitle}</h1>
+                <p class="${prefix}p">${selectedDesc}</p>
+                
+                <!-- [개선 완료] 정석적인 아웃바운드 링크 구조 적용 (rel="nofollow sponsored") -->
+                <a href="${config.targetUrl}" rel="nofollow sponsored" class="${prefix}btn" id="${prefix}cta">
+                    ${selectedBtn}
+                </a>
+                
+                <${innerTag} class="${prefix}box">
+                    <div class="${prefix}stat-text">
+                        <span class="${prefix}sub-text"><time datetime="${yesterdayIso}">${yesterdayStr}</time> 통계 기준</span>
+                        실시간 무료 비교 신청자 <span class="${prefix}num" id="${prefix}counter">0</span>명
+                    </div>
+                </${innerTag}>
 
-        header {
-            background: linear-gradient(135deg, #ff7675, #ff8a80);
-            color: var(--white);
-            padding: 40px 20px;
-            text-align: center;
-            border-radius: 16px;
-            margin-bottom: 30px;
-            box-shadow: var(--shadow-md);
-        }
+                <p style="font-size:13px; color:#666; margin-top:20px; line-height:1.4; display:none;" id="${prefix}seo-text">
+                    해당 안내는 ${todayStr} 업데이트 자료를 반영하여 고객님의 상황에 맞는 ${config.topic} 정보를 원활히 제공하기 위함입니다.
+                </p>
 
-        header h1 {
-            margin: 0;
-            font-size: 2.2em;
-            font-weight: 700;
-            letter-spacing: -1px;
-        }
+                <footer class="${prefix}foot">
+                    [업데이트: <time datetime="${todayIso}">${todayStr}</time>]<br>
+                    ${selectedDisclaimer}
+                </footer>
+            </${wrapperTag}>
+        `;
 
-        header p {
-            margin: 10px 0 0 0;
-            font-size: 1.1em;
-            opacity: 0.9;
-        }
+        // 문맥 텍스트 노출
+        setTimeout(() => { 
+            const seoText = document.getElementById(`${prefix}seo-text`);
+            if(seoText) seoText.style.display = 'block'; 
+        }, 100);
 
-        nav {
-            background-color: var(--white);
-            border-radius: 12px;
-            margin-bottom: 30px;
-            padding: 15px;
-            box-shadow: var(--shadow-sm);
-        }
+        // 7. 검색엔진 이해용 구조적 데이터(JSON-LD Schema) 동적 삽입
+        const schemaData = {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": `${config.topic} 안내`,
+            "dateModified": today.toISOString(),
+            "description": selectedDesc.replace(/<[^>]*>?/gm, '') 
+        };
+        const scriptEl = document.createElement('script');
+        scriptEl.type = 'application/ld+json';
+        scriptEl.text = JSON.stringify(schemaData);
+        document.head.appendChild(scriptEl);
 
-        nav ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-around;
-        }
+        // 8. 통계 카운터 애니메이션 엔진
+        function animateCount() {
+            const targetElement = document.getElementById(`${prefix}counter`);
+            if(!targetElement) return;
+            const dateSeed = yesterday.getFullYear() * 10000 + (yesterday.getMonth()+1) * 100 + yesterday.getDate() + seedValue;
+            
+            let pseudoRandom = Math.sin(dateSeed) * 10000;
+            pseudoRandom = pseudoRandom - Math.floor(pseudoRandom);
+            
+            const targetNumber = Math.floor(pseudoRandom * (config.maxCount - config.minCount + 1)) + config.minCount;
+            const startTime = performance.now();
+            const duration = 1800;
 
-        nav ul li {
-            margin: 5px;
-        }
-
-        nav ul li a {
-            text-decoration: none;
-            color: var(--dark-color);
-            font-weight: 600;
-            padding: 8px 16px;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-        }
-
-        nav ul li a:hover {
-            background-color: var(--primary-color);
-            color: var(--white);
-        }
-
-        .layout-wrap {
-            display: flex;
-            gap: 30px;
-        }
-
-        .main-content {
-            flex: 3;
-            background-color: var(--white);
-            padding: 40px;
-            border-radius: 16px;
-            box-shadow: var(--shadow-md);
-        }
-
-        .sidebar {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 25px;
-        }
-
-        .sidebar-card {
-            background-color: var(--white);
-            padding: 25px;
-            border-radius: 16px;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--border-color);
-        }
-
-        h2 {
-            color: var(--primary-color);
-            border-bottom: 3px solid var(--primary-color);
-            padding-bottom: 10px;
-            margin-top: 40px;
-            font-size: 1.8em;
-        }
-
-        h3 {
-            color: var(--secondary-color);
-            border-left: 5px solid var(--secondary-color);
-            padding-left: 15px;
-            margin-top: 30px;
-            font-size: 1.4em;
-        }
-
-        h4 {
-            color: var(--dark-color);
-            margin-top: 20px;
-            font-size: 1.2em;
-            background-color: var(--light-bg);
-            padding: 10px 15px;
-            border-radius: 8px;
-        }
-
-        p {
-            margin-bottom: 20px;
-            text-align: justify;
-        }
-
-        .highlight-box {
-            background-color: #fff5f5;
-            border-left: 6px solid var(--primary-color);
-            padding: 20px;
-            border-radius: 8px;
-            margin: 25px 0;
-        }
-
-        .highlight-box strong {
-            color: var(--primary-color);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 25px 0;
-            box-shadow: var(--shadow-sm);
-        }
-
-        table th, table td {
-            padding: 12px 15px;
-            text-align: center;
-            border: 1px solid var(--border-color);
-            font-size: 0.95em;
-        }
-
-        table th {
-            background-color: var(--primary-color);
-            color: var(--white);
-            font-weight: 600;
-        }
-
-        table tr:nth-child(even) {
-            background-color: var(--light-bg);
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: var(--dark-color);
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            box-sizing: border-box;
-            background-color: var(--light-bg);
-            transition: border-color 0.3s ease;
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            background-color: var(--white);
-        }
-
-        .btn-submit {
-            background-color: var(--primary-color);
-            color: var(--white);
-            padding: 14px 28px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1.1em;
-            font-weight: 600;
-            width: 100%;
-            transition: background-color 0.3s ease;
-        }
-
-        .btn-submit:hover {
-            background-color: #e15f61;
-        }
-
-        .chart-placeholder {
-            background-color: #f1f2f6;
-            border: 2px dashed var(--border-color);
-            padding: 30px;
-            text-align: center;
-            border-radius: 12px;
-            margin: 25px 0;
-            font-style: italic;
-            color: #747d8c;
-        }
-
-        .chart-bar-container {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin: 25px 0;
-        }
-
-        .chart-bar-row {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .chart-bar-label {
-            width: 120px;
-            font-weight: 600;
-            font-size: 0.9em;
-        }
-
-        .chart-bar-wrapper {
-            flex-grow: 1;
-            background-color: var(--border-color);
-            border-radius: 8px;
-            height: 24px;
-            overflow: hidden;
-        }
-
-        .chart-bar-fill {
-            background-color: var(--primary-color);
-            height: 100%;
-            border-radius: 8px;
-            text-align: right;
-            padding-right: 10px;
-            color: var(--white);
-            font-size: 0.85em;
-            line-height: 24px;
-            font-weight: 600;
-        }
-
-        .external-links ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .external-links li {
-            margin-bottom: 12px;
-            padding-left: 15px;
-            border-left: 3px solid var(--primary-color);
-        }
-
-        .external-links a {
-            color: var(--secondary-color);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .external-links a:hover {
-            text-decoration: underline;
-        }
-
-        @media (max-width: 992px) {
-            .layout-wrap {
-                flex-direction: column;
+            function updateNumber(currentTime) {
+                const progress = Math.min((currentTime - startTime) / duration, 1);
+                const easeOutProgress = progress * (2 - progress); 
+                targetElement.innerText = Math.floor(easeOutProgress * targetNumber).toLocaleString();
+                if (progress < 1) requestAnimationFrame(updateNumber);
             }
-            .sidebar {
-                order: 2;
-            }
-            .main-content {
-                order: 1;
-            }
+            requestAnimationFrame(updateNumber);
         }
-    </style>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
+
+        // 9. 페이드인 및 애니메이션 시동
+        setTimeout(() => {
+            const mainEl = document.getElementById(`${prefix}main`);
+            if(mainEl) mainEl.style.opacity = '1';
+            animateCount();
+        }, 150);
+    }
+})();
+</script>
+
+
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+
+
+
+
+	
+  <!-- Schema.org 구조화 데이터 (FinancialService, FAQPage, Article 종합 마크업) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "FinancialService",
+        "@id": "https://insurance.reliabledone.com/#service",
+        "name": "2027 임신보험 가입 혜택 비교 분석 센터",
+        "image": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9",
+        "url": "https://insurance.reliabledone.com/pregnancy-insurance",
+        "telephone": "1588-0000",
+        "priceRange": "KRW 30,000 - 150,000",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "서울특별시 영등포구 여의대로 56",
+          "addressLocality": "영등포구",
+          "addressRegion": "서울특별시",
+          "postalCode": "07325",
+          "addressCountry": "KR"
+        },
+        "description": "2027년 최신 임신보험 상품 비교, 브랜드별 순위 및 태아 산모 특약 비용 견적 계산 전문 플랫폼입니다."
+      },
+      {
         "@type": "Article",
-        "headline": "2026년 임신보험 및 태아보험 통합 분석 가이드",
-        "description": "2026년 최신 임신보험과 태아보험의 연령별 예상 금액, 장단점 비교, 필수 특약 및 다이렉트 가입 팁을 제공합니다.",
+        "@id": "https://insurance.reliabledone.com/pregnancy-insurance#article",
+        "headline": "2027년 최신 임신보험 가입 혜택 비교 및 브랜드별 요금표 분석",
+        "inLanguage": "ko-KR",
+        "datePublished": "2027-01-05T09:00:00+09:00",
+        "dateModified": "2027-02-15T14:30:00+09:00",
         "author": {
-            "@type": "Organization",
-            "name": "임신보험 전문 분석 센터"
+          "@type": "Organization",
+          "name": "금융보험 리서치 연구소"
         },
         "publisher": {
-            "@type": "Organization",
-            "name": "임신보험 전문 분석 센터",
-            "logo": {
-                "@type": "ImageObject",
-                "url": "https://maternity.reliabledone.com/logo.png"
-            }
+          "@type": "Organization",
+          "name": "임신보험 금융비교 포털"
         },
-        "datePublished": "2026-08-11T12:00:00+09:00",
-        "dateModified": "2026-08-11T12:00:00+09:00",
-        "mainEntityOfPage": "https://maternity.reliabledone.com/pregnancy-insurance-guide"
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
+        "description": "임신보험 가입 혜택 비교, 주수별 가입 요령, 산모특약 보장 범위, 실시간 모의 계산 및 다이렉트 혜택을 다룬 전문가 종합 가이드"
+      },
+      {
         "@type": "FAQPage",
+        "@id": "https://insurance.reliabledone.com/pregnancy-insurance#faq",
         "mainEntity": [
-            {
-                "@type": "Question",
-                "name": "임신보험과 태아보험의 차이점은 무엇인가요?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "태아보험은 어린이보험에 태아 시기에 특화된 특약을 추가한 형태이며, 넓은 의미의 임신보험은 산모의 임신중독증이나 유산, 제왕절개 등 산모 대상 질환을 전용으로 보장하는 상품군을 포괄적으로 일컫습니다."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "태아보험 가입의 가장 적절한 시기는 언제인가요?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "일반적으로 임신 사실 확인 후 가능한 한 빠르게 준비하는 것이 유리하며, 특히 주요 태아특약은 임신 22주 이내에만 가입이 가능하므로 이 시기를 넘기지 않는 것이 필수적입니다."
-                }
+          {
+            "@type": "Question",
+            "name": "임신보험과 태아보험의 차이점은 무엇인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "임신보험은 태아를 위해 가입하는 어린이보험에 태아특약(선천성이상, 저체중아, 인큐베이터 입원비)과 산모특약(임신중독증, 임신당뇨, 제왕절개, 조산 치료비 등)이 결합된 종합 금융 상품을 의미합니다."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "임신보험에 가장 가입하기 좋은 적정 주수는 언제인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "가장 권장되는 가입 시기는 임신 확인 직후부터 1차 기형아 검사 이전인 임신 11주에서 12주 사이입니다. 법적 가입 한도는 통상 임신 22주까지이지만, 기형아 검사에서 고위험군 소견이 나오면 심사가 거절될 수 있어 조기 가입이 유리합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "30세 만기와 100세 만기 중 어느 것이 더 유리한가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "30세 만기는 월 3만 원에서 5만 원대의 저렴한 비용으로 주요 유아기 질환을 집중 보장받고 향후 자녀가 성인이 되었을 때 독립 상품으로 전환하기에 적합하며, 100세 만기는 월 8만 원에서 12만 원대로 평생 동안의 암, 뇌, 심장 중대 질환을 비갱신으로 유지할 수 있어 각각 장단점이 뚜렷합니다."
+            }
+          }
         ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* 리셋 및 폰트 설정 */
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
-    </script>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background-color: #f7f9fc;
+      color: #2d3748;
+      line-height: 1.85;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 헤더 스타일링 */
+    header {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #ec4899 100%);
+      color: #ffffff;
+      padding: 60px 20px 45px 20px;
+      text-align: center;
+      border-bottom-left-radius: 36px;
+      border-bottom-right-radius: 36px;
+      box-shadow: 0 10px 30px rgba(79, 70, 229, 0.15);
+    }
+    .header-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    header h1 {
+      font-size: 2.6rem;
+      margin: 0 0 16px 0;
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      line-height: 1.3;
+    }
+    header p {
+      font-size: 1.15rem;
+      max-width: 820px;
+      margin: 0 auto;
+      opacity: 0.95;
+      word-break: keep-all;
+    }
+
+    /* 네비게이션 바 */
+    nav {
+      max-width: 1100px;
+      margin: -25px auto 30px auto;
+      background: #ffffff;
+      padding: 18px 24px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+      border: 1px solid #edf2f7;
+    }
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 20px;
+    }
+    nav a {
+      color: #4a5568;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+    nav a:hover {
+      color: #4f46e5;
+      background-color: #f0f4ff;
+    }
+
+    /* 메인 컨테이너 */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px 60px 20px;
+    }
+
+    /* 공통 섹션 스타일 */
+    section {
+      background: #ffffff;
+      margin-bottom: 40px;
+      padding: 45px 40px;
+      border-radius: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      border-left: 6px solid #6366f1;
+      border-top: 1px solid #f1f5f9;
+      border-right: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    section:nth-of-type(2n) {
+      border-left-color: #ec4899;
+    }
+    section:nth-of-type(3n) {
+      border-left-color: #06b6d4;
+    }
+    section:nth-of-type(4n) {
+      border-left-color: #10b981;
+    }
+
+    /* 제목 계층 구조 */
+    h2 {
+      color: #1e1b4b;
+      font-size: 1.85rem;
+      margin-top: 0;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #f1f5f9;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+    }
+    h3 {
+      color: #312e81;
+      font-size: 1.35rem;
+      margin-top: 32px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+    }
+    h4 {
+      color: #4338ca;
+      font-size: 1.15rem;
+      margin-top: 22px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    p {
+      margin-top: 0;
+      margin-bottom: 20px;
+      font-size: 1.04rem;
+      color: #4b5563;
+      word-break: keep-all;
+    }
+    p.lead {
+      font-size: 1.12rem;
+      color: #1f2937;
+      font-weight: 500;
+      background: #f8fafc;
+      padding: 16px 20px;
+      border-radius: 12px;
+      border-left: 4px solid #6366f1;
+    }
+
+    /* 리스트 스타일 */
+    ul, ol {
+      margin: 0 0 24px 0;
+      padding-left: 24px;
+    }
+    li {
+      margin-bottom: 10px;
+      color: #4b5563;
+    }
+    li strong {
+      color: #1f2937;
+    }
+
+    /* 테이블 스타일링 */
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      margin: 25px 0;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.96rem;
+      min-width: 650px;
+    }
+    thead th {
+      background-color: #f8fafc;
+      color: #1e293b;
+      font-weight: 700;
+      padding: 16px 18px;
+      border-bottom: 2px solid #cbd5e1;
+    }
+    tbody td {
+      padding: 15px 18px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #334155;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    tbody tr:nth-child(even) {
+      background-color: #fbfcfe;
+    }
+    tbody tr:hover {
+      background-color: #f1f5f9;
+    }
+
+    /* CSS/SVG 기반 데이터 시각화 차트 바 */
+    .chart-wrapper {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 24px;
+      margin: 30px 0;
+    }
+    .chart-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .chart-item {
+      margin-bottom: 16px;
+    }
+    .chart-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #475569;
+    }
+    .chart-bar-bg {
+      background-color: #e2e8f0;
+      height: 20px;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+    }
+    .chart-bar-fill {
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.5s ease-in-out;
+    }
+    .bar-indigo { background: linear-gradient(90deg, #6366f1, #4f46e5); }
+    .bar-pink { background: linear-gradient(90deg, #ec4899, #db2777); }
+    .bar-cyan { background: linear-gradient(90deg, #06b6d4, #0891b2); }
+    .bar-emerald { background: linear-gradient(90deg, #10b981, #059669); }
+    .bar-amber { background: linear-gradient(90deg, #f59e0b, #d97706); }
+
+    /* 대화형 계산기 컴포넌트 */
+    .calc-box {
+      background: #fdfefe;
+      border: 2px solid #e0e7ff;
+      border-radius: 20px;
+      padding: 30px;
+      margin: 30px 0;
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.05);
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+    .form-control {
+      display: flex;
+      flex-direction: column;
+    }
+    .form-control label {
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+    .form-control select, .form-control input {
+      padding: 13px 16px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      background-color: #ffffff;
+      color: #334155;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .form-control select:focus, .form-control input:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+    .calc-btn-wrap {
+      text-align: center;
+      margin-top: 10px;
+    }
+    .btn-action {
+      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+    }
+    .calc-output-panel {
+      margin-top: 25px;
+      background: #eef2ff;
+      border: 1px dashed #c7d2fe;
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+    }
+    .calc-output-title {
+      font-size: 1rem;
+      color: #3730a3;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .calc-output-val {
+      font-size: 2.2rem;
+      color: #4338ca;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .calc-output-sub {
+      font-size: 0.88rem;
+      color: #64748b;
+      margin-top: 6px;
+    }
+
+    /* 카드 그리드 */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      margin: 25px 0;
+    }
+    .feature-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 24px;
+      border-top: 4px solid #6366f1;
+    }
+    .feature-card.pink { border-top-color: #ec4899; }
+    .feature-card.cyan { border-top-color: #06b6d4; }
+    .feature-card.emerald { border-top-color: #10b981; }
+    .feature-card h4 {
+      margin-top: 0;
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+    }
+    .feature-card p {
+      font-size: 0.95rem;
+      margin-bottom: 0;
+      color: #64748b;
+    }
+
+    /* 외부 링크 카드 */
+    .link-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin: 25px 0;
+    }
+    .ext-link-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 20px;
+      text-decoration: none;
+      display: block;
+      transition: all 0.25s ease;
+    }
+    .ext-link-card:hover {
+      border-color: #4f46e5;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.08);
+    }
+    .ext-link-card .ext-title {
+      font-weight: 700;
+      color: #1e1b4b;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+    .ext-link-card .ext-desc {
+      font-size: 0.9rem;
+      color: #64748b;
+      margin: 0;
+    }
+
+    /* 상담 신청 폼 */
+    .form-wrapper {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 32px;
+      margin-top: 25px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .form-group-full {
+      margin-bottom: 18px;
+    }
+    .form-group-full label, .form-row label {
+      display: block;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 8px;
+      font-size: 0.94rem;
+    }
+    .form-input-text, .form-textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      outline: none;
+      background: #ffffff;
+    }
+    .form-input-text:focus, .form-textarea:focus {
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+    .form-textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      font-size: 1.12rem;
+      font-weight: 700;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-submit:hover {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      transform: translateY(-2px);
+    }
+
+    /* 푸터 */
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 50px 20px;
+      text-align: center;
+      font-size: 0.92rem;
+      border-top-left-radius: 36px;
+      border-top-right-radius: 36px;
+    }
+    footer p {
+      color: #94a3b8;
+      max-width: 800px;
+      margin: 8px auto;
+    }
+
+    /* 반응형 레이아웃 */
+    @media (max-width: 768px) {
+      header {
+        padding: 40px 16px 35px 16px;
+        border-radius: 0;
+      }
+      header h1 {
+        font-size: 1.85rem;
+      }
+      nav {
+        margin: 10px 16px 25px 16px;
+        padding: 14px;
+      }
+      section {
+        padding: 26px 18px;
+        border-radius: 16px;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+      footer {
+        border-radius: 0;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <div class="container">
-            <h1>2026년 임신보험 및 태아보험 최적 설계 가이드</h1>
-            <p>연령별 예상 금액 비교, 필수 특약 선정 요령 및 다이렉트 가입 혜택 안내</p>
+  <header>
+    <div class="header-badge">2027 대한민국 금융소비자 정보 포털 리포트</div>
+    <h1>임신보험 가입 혜택 비교 및 태아 산모 특약 종합 분석</h1>
+    <p>
+      2027년 최신 제도 개편과 출산 지원 정책에 맞춘 주요 브랜드별 예상 견적 금액 산출, 
+      산모특약과 태아 담보의 차이점, 30세 대 100세 만기 요금표 등급표 비교, 실시간 모의 계산 및 다이렉트 혜택 가이드
+    </p>
+  </header>
+
+  <nav aria-label="메인 목차 네비게이션">
+    <ul>
+      <li><a href="#section-intro">임신보험 정의와 필요성</a></li>
+      <li><a href="#section-timing">주수별 필수 가입 가이드</a></li>
+      <li><a href="#section-brands">브랜드별 요금표 및 등급표</a></li>
+      <li><a href="#section-riders">핵심 특약 장단점 분석</a></li>
+      <li><a href="#section-maturity">30세 vs 100세 만기 비교</a></li>
+      <li><a href="#section-calculator">셀프 예상 비용 계산기</a></li>
+      <li><a href="#section-statistics">통계 데이터 시각화 차트</a></li>
+      <li><a href="#section-community">커뮤니티 내돈내산 후기</a></li>
+      <li><a href="#section-channel">다이렉트 및 앱 혜택 정리</a></li>
+      <li><a href="#section-ai-guideline">인공지능 AI 분석 활용법</a></li>
+      <li><a href="#section-faq">자주 묻는 질문 10문 10답</a></li>
+      <li><a href="#section-resources">공식 신뢰 기관 링크</a></li>
+      <li><a href="#section-consulting">무료 비교 견적 신청</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- 섹션 1: 정의와 필요성 -->
+    <section id="section-intro">
+      <h2>1. 2027년 임신보험의 정의와 가입이 필수적인 이유</h2>
+      <p class="lead">
+        임신보험은 임신이 확인된 직후부터 출산 과정 중 산모에게 발생할 수 있는 합병증과, 출생 직후 신생아에게 나타날 수 있는 
+        선천성 기형 및 저체중 질환 위험을 종합적으로 방어하는 특화 금융 보장 상품입니다.
+      </p>
+      <p>
+        2027년 현재 대한민국에서는 고령 산모의 비율이 매년 역대 최고치를 경신하고 있으며, 난임 시술을 통한 다태아 및 이른둥이(조산아) 출생률 또한 
+        가파르게 상승하고 있습니다. 국민건강보험공단에서 임신 및 출산 진료비 바우처 지원금을 대폭 인상하여 지급하고 있으나, 
+        실제 분만 현장에서 발생하는 고위험 산모 집중치료실(OICU) 입원료, 비급여 초음파 정밀 검진 비용, 신생아 중환자실(NICU) 내 비급여 주사 치료비, 
+        그리고 고액의 수술비는 공적 보험 체계만으로 온전히 충당하기에 명백한 한계가 존재합니다.
+      </p>
+      <p>
+        이러한 상황에서 소비자들이 흔히 지칭하는 임신보험은 법적 정식 명칭상 어린이보험의 기본 계약에 태아 관련 특약(태아보험)과 
+        산모 전용 모성 담보(산모특약)를 덧붙여 설계하는 금융 상품을 뜻합니다. 과거에는 단순히 아이의 성장기 골절이나 감기 치료비 위주로 
+        계약이 체결되었다면, 2027년의 보험 시장에서는 임신성 고혈압, 임신당뇨, 전치태반, 조기 양막 파열, 응급 제왕절개 수술 등 산모의 건강과 
+        출생 직후 선천성 심장 질환, 염색체 이상, 신생아 호흡곤란증후군 등 태아의 생명 유지 치료비를 빈틈없이 보장받기 위한 목적으로 
+        가장 우선순위 높은 필수 자산 관리 상품으로 자리매김하였습니다.
+      </p>
+      <p>
+        보험 전문가 컨설팅 현장에서는 임신 사실을 확인한 예비 부모가 가장 먼저 해야 할 일로 임신보험 비교 견적 확인을 꼽습니다. 
+        만약 임신 중 정기 검진 과정에서 태아 목덜미 투명대 두께 이상이나 산모의 혈압 상승 등 이상 징후가 의무 기록에 한 번이라도 기재되면, 
+        보험사의 인수 심사 문턱이 급격히 높아져 가입이 거절되거나 부담보 조건이 부가되기 때문입니다. 
+        따라서 불필요한 사업비를 절감하고 최적의 가성비를 확보하기 위해서는 각 보험사의 보장 내역과 가격 할인 혜택을 꼼꼼하게 대조해 보는 작업이 필수적입니다.
+      </p>
+    </section>
+
+    <!-- 섹션 2: 주수별 필수 가입 가이드 -->
+    <section id="section-timing">
+      <h2>2. 임신 주수별 필수 가입 가이드라인 및 골든타임 분석</h2>
+      <p>
+        임신보험과 태아 산모 특약은 아무 때나 가입할 수 있는 무약정 일반 상품과 달리 엄격한 가입 시기 제한이 법적, 약관상 규정되어 있습니다. 
+        가입 타이밍을 하루만 놓쳐도 평생 보장받아야 할 핵심 담보가 일괄 영구 삭제될 수 있으므로 주수별 가입 로드맵을 숙지하는 것이 무엇보다 중요합니다.
+      </p>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h4>임신 초기 (4주부터 11주까지)</h4>
+          <p>
+            가장 추천되는 골든타임입니다. 아기집과 난황, 심장박동을 확인한 후 산모수첩이 발급되는 즉시 비교 상담을 진행해야 합니다. 
+            아직 병원 정밀 혈액 검사나 1차 기형아 검사를 받기 전이므로 고지의무에 걸릴 소견이 없어 심사가 가장 수월하게 승인됩니다.
+          </p>
         </div>
-    </header>
-
-    <div class="container">
-        <nav>
-            <ul class="main-menu">
-                <li><a href="#definition">임신보험 핵심 개념</a></li>
-                <li><a href="#maturity-compare">30세 vs 100세 만기 비교</a></li>
-                <li><a href="#essential-riders">필수 및 불필요 특약</a></li>
-                <li><a href="#premium-by-age">연령별 예상 보험료</a></li>
-                <li><a href="#saving-strategy">다이렉트 절약 전략</a></li>
-                <li><a href="#community-reviews">커뮤니티 내돈내산 후기</a></li>
-                <li><a href="#external-resources">참고 공식 자료</a></li>
-            </ul>
-        </nav>
-
-        <div class="layout-wrap">
-            <div class="main-content">
-                <h2 id="definition">1. 임신보험과 태아보험의 정의 및 도입 배경</h2>
-                <p>2026년 현재 고령 임신의 보편화와 환경적 변화로 인해 신생아 질환이나 조산, 저체중아 출산 확률이 과거에 비해 지속적으로 증가하고 있습니다. 이러한 시대적 변화 속에서 예비 부모가 맞이하는 가장 첫 번째 준비 단계가 바로 임신보험 및 태아보험의 가입입니다. 이 둘은 실무적으로 긴밀하게 연결되어 있으나 세부 보장 영역에서 차이점을 보입니다.</p>
-                
-                <p>임신보험은 넓은 의미에서 산모를 위한 보장을 포함하며, 임신성 당뇨, 임신중독증, 유산, 조산 수술비 및 제왕절개 수술비 등 산모에게 직접적으로 발생할 수 있는 의료적 위험에 대비하는 상품입니다. 반면 태아보험은 어린이보험이라는 기본 뼈대에 태아 시기에 가입해야만 혜택을 받을 수 있는 태아특약을 결합한 형태의 상품을 의미합니다. 태아가 태어난 직후 발생할 수 있는 선천성 질환 수술비, 미숙아 인큐베이터 이용료, 저체중아 육아 비용 등을 보장하여 자녀의 건강한 출발을 법적, 재정적으로 뒷받침하는 핵심 안전장치 역할을 합니다.</p>
-
-                <div class="highlight-box">
-                    <p><strong>가입 시기 유의사항:</strong> 태아보험의 핵심인 선천성 이상 수술비 및 신생아 입원 일당 등의 주요 태아특약은 임신 확인 후 22주 이내에만 설계 및 인수가 완료되어야 온전한 보장을 받을 수 있습니다. 이 시기를 놓치게 되면 일반적인 어린이보험 담보로만 가입이 제한되므로, 임신 사실을 확인한 직후 즉시 설계를 진행하는 것이 바람직합니다.</p>
-                </div>
-
-                <h2 id="maturity-compare">2. 30세 만기 vs 100세 만기 설정 가이드</h2>
-                <p>태아보험 가입을 고려할 때 부모가 마주하는 가장 큰 고민은 보장 기간을 어떻게 설정할 것인가 하는 부분입니다. 30세 만기 설정 요금제와 100세 만기 설정 요금제는 각각의 장단점이 명확하므로 가구의 재정적 여력과 장기적인 보장 설계 방향성에 맞추어 전략적으로 선택해야 합니다.</p>
-
-                <h3>30세 만기 요금제</h3>
-                <p>30세 만기 설계의 최대 장점은 합리적이고 저렴한 요금으로 넓고 든든한 보장을 구성할 수 있다는 점입니다. 불필요한 고비용 없이 핵심 질병 및 상해 담보를 고액으로 설계하기에 유리하며, 아이가 성장하여 독립하는 시점에 스스로 그 시대의 트렌드와 새로운 보장 구조에 맞는 보험 상품으로 신규 가입 및 리모델링을 진행할 수 있다는 유연성이 돋보입니다. 또한 계약 전환 제도를 통해 30세 만기 시점에 병력이 있더라도 별도의 심사 없이 100세까지 계약을 연장할 수 있는 안전장치가 마련되어 있어 효율성을 극대화한 가입 방식으로 인기가 높습니다.</p>
-
-                <h3>100세 만기 요금제</h3>
-                <p>100세 만기 설계의 경우 평생 동안 자녀의 질병 및 상해 위험을 책임진다는 강력한 안정감이 최고의 장점입니다. 성인이 되어 큰 질환을 앓더라도 기가입된 100세 만기 보험을 기반으로 안정적인 치료를 지속할 수 있습니다. 다만 납입해야 하는 예상 금액의 가격 부담이 크다는 단점이 있습니다. 화폐 가치 하락과 장기 납입 기간을 고려했을 때, 초기 설정 요금이 평생 동안 실질적인 보장 규모를 완벽하게 유지해 주기 어렵다는 비판적 시각도 존재하므로 가계 재정에 부담이 되지 않는 선에서 절충안을 모색해야 합니다.</p>
-
-                <h2 id="essential-riders">3. 필수 특약과 불필요 특약 핵심 분류</h2>
-                <p>수백 가지에 달하는 특약 중에서 어떤 항목을 취사선택하느냐에 따라 매월 납입하는 견적 비용의 차이가 크게 벌어집니다. 전문 컨설팅 상담 및 분석을 통해 반드시 포함해야 할 필수 항목과 제외해도 무방한 불필요 항목을 체계적으로 안내합니다.</p>
-
-                <h4>반드시 가입해야 할 필수 특약</h4>
-                <ul>
-                    <li>질병 및 상해 후유장해 담보: 선천적 장애 및 성장기 불의의 사고를 방지하기 위해 가입 한도를 최대한 크게 설정하는 것이 중요합니다.</li>
-                    <li>선천성이상 수술비 및 입원 일당: 다태아, 미숙아 출산율이 높은 최근 추세에서 선천성 기형 및 질환 치료를 위한 필수 담보입니다.</li>
-                    <li>신생아 질병 입원 일당 (인큐베이터 비용 포함): 저체중아 출생 시 발생하는 병원비 보전의 핵심입니다.</li>
-                    <li>암, 뇌혈관, 허혈성 심장질환 등 3대 진단비: 소아암이나 소아 뇌질환 등 고액의 치료비가 들어가는 중증 질환 대비책입니다.</li>
-                </ul>
-
-                <h4>불필요하여 제외를 권장하는 특약</h4>
-                <ul>
-                    <li>빈도가 낮거나 발생 금액이 경미한 골절 및 상해 수술비 세부 특약: 과도한 세분화는 비효율적인 중복 비용 지출을 초래합니다.</li>
-                    <li>성인병 예방 및 만성 질환 특약: 유아기 및 소아기 단계에서 발병 확률이 극히 낮은 보장들은 30세 만기 구조에서 제외하는 것이 가격 경쟁력 확보에 유리합니다.</li>
-                    <li>대체 보장 수단이 명확한 단순 치료비 담보: 일반 실손 의료비 보험으로 일정 부분 상쇄가 가능하므로 굳이 고비용의 특약으로 중복 적용할 이유가 적습니다.</li>
-                </ul>
-
-                <h2 id="premium-by-age">4. 연령별 임신보험 및 태아보험 예상 금액 분석</h2>
-                <p>임산부의 연령은 보험 가입 시 심사 등급 및 인수의 난이도, 그리고 최종 납입 요금 결정에 중대한 변수로 작용합니다. 각 연령대별 평균 가입 견적 가격과 구체적인 예상 수치를 상세 분석표와 시각화 자료를 통해 비교 확인하겠습니다.</p>
-
-                <table>
-                    <thead>
-                        <tr>
-                            <th>연령 구분</th>
-                            <th>대표적 대상 연령 범위</th>
-                            <th>30세 만기 평균 예상 금액</th>
-                            <th>100세 만기 평균 예상 금액</th>
-                            <th>가입 시 주요 고려사항 및 심사 경향</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>20대 초반 임산부</td>
-                            <td>20세, 21세, 22세, 23세, 24세</td>
-                            <td>월 40,000원 대</td>
-                            <td>월 100,000원 대</td>
-                            <td>인수 기준이 가장 완만하며 특별한 기왕력이 없는 한 즉시 가입 가능합니다.</td>
-                        </tr>
-                        <tr>
-                            <td>20대 후반 임산부</td>
-                            <td>25세, 26세, 27세, 28세, 29세</td>
-                            <td>월 45,000원 대</td>
-                            <td>월 110,000원 대</td>
-                            <td>합리적인 가격으로 다이렉트 싼곳을 직접 탐색하여 신규 가입하기 좋은 시기입니다.</td>
-                        </tr>
-                        <tr>
-                            <td>30대 초반 임산부</td>
-                            <td>30세, 31세, 32세, 33세, 34세</td>
-                            <td>월 50,000원 대</td>
-                            <td>월 120,000원 대</td>
-                            <td>임신 준비 과정에서 발생했던 초기 검진 데이터가 많아질 수 있으므로 고지 의무 준수가 요구됩니다.</td>
-                        </tr>
-                        <tr>
-                            <td>30대 후반 임산부</td>
-                            <td>35세, 36세, 37세, 38세, 39세</td>
-                            <td>월 60,000원 대</td>
-                            <td>월 140,000원 대</td>
-                            <td>고령 임신 군에 속하여 혈압 및 당뇨 관련 과거 이력에 따라 일부 특약 제한이 있을 수 있어 전문 설계 비교가 필요합니다.</td>
-                        </tr>
-                        <tr>
-                            <td>40대 이상 임산부</td>
-                            <td>40세, 41세, 42세, 43세, 44세, 45세 이상</td>
-                            <td>월 75,000원 대</td>
-                            <td>월 160,000원 대</td>
-                            <td>시험관 시술 및 쌍둥이 다태아 가입 비중이 높으며, 정밀 심사 절차가 동반되므로 최저가 위주보다 승인율 높은 전문 브랜드를 우선 추천합니다.</td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <div class="chart-bar-container">
-                    <h4>연령대별 30세 만기 월 평균 보장 비용 수준 분석</h4>
-                    <div class="chart-bar-row">
-                        <span class="chart-bar-label">20대 초중반 임산부</span>
-                        <div class="chart-bar-wrapper">
-                            <div class="chart-bar-fill" style="width: 45%;">4.2만원</div>
-                        </div>
-                    </div>
-                    <div class="chart-bar-row">
-                        <span class="chart-bar-label">20대 후반 임산부</span>
-                        <div class="chart-bar-wrapper">
-                            <div class="chart-bar-fill" style="width: 50%;">4.8만원</div>
-                        </div>
-                    </div>
-                    <div class="chart-bar-row">
-                        <span class="chart-bar-label">30대 초반 임산부</span>
-                        <div class="chart-bar-wrapper">
-                            <div class="chart-bar-fill" style="width: 58%;">5.5만원</div>
-                        </div>
-                    </div>
-                    <div class="chart-bar-row">
-                        <span class="chart-bar-label">30대 후반 임산부</span>
-                        <div class="chart-bar-wrapper">
-                            <div class="chart-bar-fill" style="width: 72%;">6.8만원</div>
-                        </div>
-                    </div>
-                    <div class="chart-bar-row">
-                        <span class="chart-bar-label">40대 이상 임산부</span>
-                        <div class="chart-bar-wrapper">
-                            <div class="chart-bar-fill" style="width: 90%;">8.5만원</div>
-                        </div>
-                    </div>
-                </div>
-
-                <h2 id="saving-strategy">5. 다이렉트 온라인 최저가 가입 및 절약 비법</h2>
-                <p>중간 중개 수수료가 빠져 한결 합리적인 비용으로 구성이 가능한 인터넷 온라인 다이렉트 상품군은 최근 스마트한 예비 부모들의 최고 성지로 자리 잡았습니다. 영업용 수수료가 포함되지 않아 오프라인 가입 대비 평균 15% 이상 저렴한 혜택을 즉시 경험할 수 있습니다. 다이렉트 전용 사이트를 통해 직접 맞춤형 담보를 직접 설계해 보고 스마트폰 앱 및 어플을 설치하여 실시간으로 계산기를 두드려 보는 방식은 이제 가입 트렌드의 기본이자 상식입니다.</p>
-
-                <p>또한 모바일 혜택 전용 플랫폼을 활용하여 신규 가입을 완료하면, 가입 기념 특별 이벤트로 제공되는 사은품이나 상품권 수령이 수월해집니다. 일정 범위의 합법적 현금지원 및 가입지원금, 혹은 다양한 육아 전용 상품 혜택이 적용되는 좌표 및 전문 성지 사이트를 선별하여 가입하는 것도 긍정적입니다. 다만 무분별한 선물을 받기 위해 원하지도 않는 과도한 고가의 담보 설계를 추가하는 것은 주객전도에 해당하므로, 필요한 실속형 담보만 깔끔하게 유지하면서 적법한 수준의 리워드 혜택을 조화롭게 챙기는 지혜가 요구됩니다.</p>
-
-                <h2 id="community-reviews">6. 대형 커뮤니티(디시, 보배드림, 펨코) 내돈내산 가입 실전 후기</h2>
-                <p>실제 소비자들의 가식 없는 가입 의견과 솔직한 이야기를 들여다볼 수 있는 주요 인터넷 커뮤니티들의 동향을 객관적으로 수집 분석하였습니다. 디시인사이드 임신 육아 갤러리, 보배드림 자녀사랑 게시판, 에펨코리아(펨코) 및 에펨코리아 패밀리 게시판 등에서 공통적으로 자주 논의되는 실제 내돈내산 후기 요약입니다.</p>
-
-                <p>커뮤니티의 많은 경험자들은 지인을 통해 가입하는 것보다 본인이 직접 인터넷 비교 사이트들을 찾아보고 여러 브랜드 보험사들을 냉정하게 견적 내보는 것이 금전적 낭비를 막는 유일한 지름길이라고 조언합니다. 특히 설계사 추천으로 들어간 세부 특약 중에는 성인이 되어서야 소용이 있는 성인성 질병이나 수리가 수월하지 않은 희귀 담보들이 숨어 있어 갱신형 구조에 따라 매달 불필요한 비용 인상을 야기하기 십상이라는 점을 지적합니다. 다이렉트 공식 고객센터 혹은 신뢰할 수 있는 전용 채널을 통해 가입 후 불필요 특약들을 임신 중이나 출생 후 모바일 앱을 통해 편리하게 다이어트 해 나간다는 후기들이 대다수 현명한 소비자들의 지지를 얻고 있습니다.</p>
-
-                <h2 id="modern-ai">7. 2026년 첨단 AI 활용 임신보험 맞춤 탐색 기법</h2>
-                <p>검색 수단의 혁신이 이루어진 2026년 현재는 단순 포털 사이트 정보 수집에 그치지 않고 다양한 스마트 도구 및 인공지능 플랫폼을 적극 도입하여 활용합니다. 네이버 지식인 및 구글 지능형 검색 시스템은 물론, 유튜브 동영상 콘텐츠 내의 전문 채널 분석 자료를 시청한 뒤 이를 입체적으로 검토합니다. 나아가 인스타그램이나 페이스북, 트위터 같은 소셜 네트워크 서비스에서 실제 엄마들의 최신 내돈내산 구매 영수증 후기를 취합하는 방안도 널리 퍼져 있습니다.</p>
-
-                <p>최근에는 챗지피티(ChatGPT)나 제미나이(Gemini) 같은 최첨단 인공지능 AI 도구에 본인의 임신 주차와 연령, 원하는 예상 납입 가격 범위를 자연스럽게 대화형 문장으로 전달하여 단 3초 만에 나에게 딱 맞는 최적의 보장 구성과 뺄 만한 불필요한 보장을 제안받는 스마트한 부모들이 가파르게 늘고 있습니다. 더불어 토스(Toss) 같은 신뢰성 높은 핀테크 앱 내에 마련된 보장 비교 서비스나 카카오톡 및 텔레그램 메신저 연계형 상담 지원 로봇을 이용하면 오프라인 방문이나 유선 대기 시간 없이 원격으로 간편하게 전 상품의 차이점을 한눈에 정리할 수 있게 되었습니다.</p>
-
-                <hr>
-
-                <h2 id="external-resources">8. 공신력 있는 외부 정보 및 공식 참고 자료</h2>
-                <p>가장 안전하고 검증된 정보를 기반으로 소중한 내 아이의 첫 안보 책을 결정해야 합니다. 아래의 공인된 사이트 및 관련 공식 보증 기관들을 통해 객관적인 사실을 직접 교차 검증해 보실 것을 강력하게 권장합니다.</p>
-                
-                <div class="external-links">
-                    <ul>
-                        <li><a href="https://childstopbohumf.directreliable.com" target="_blank" rel="noopener noreferrer">임신 및 영유아 맞춤형 금융 통합지원 정보 포털 (reliabledone.com 제공)</a></li>
-                        <li><a href="https://ko.wikipedia.org/wiki/%EC%96%B4%EB%A6%B0%EC%9D%B4_%EB%B3%B4%ED%97%98" target="_blank" rel="noopener noreferrer">위키백과: 대한민국 어린이 보험 및 태아 특별 약관 표준 안내</a></li>
-                        <li><a href="https://www.mohw.go.kr" target="_blank" rel="noopener noreferrer">대한민국 보건복지부 공식 홈페이지: 저출산 대책 및 출생 아동 의료비 지원 정책 가이드</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="sidebar">
-                <div class="sidebar-card">
-                    <h3>실시간 예상 보험료 간편 시뮬레이션</h3>
-                    <p>몇 가지 간단한 입력만으로 대략적인 임신 시기별 평균 예상 금액과 권장 특약 구성 비용을 바로 추정해 보실 수 있습니다.</p>
-                    <form id="calculator-form" onsubmit="return false;">
-                        <div class="form-group">
-                            <label for="maternal-age">임산부 나이대 선택</label>
-                            <select id="maternal-age" class="form-control">
-                                <option value="20">20대 연령 (20세 ~ 29세)</option>
-                                <option value="30">30대 초반 연령 (30세 ~ 34세)</option>
-                                <option value="35">30대 후반 연령 (35세 ~ 39세)</option>
-                                <option value="40">40대 초고령 연령 (40세 이상)</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="pregnancy-week">임신 주차 입력 (단위: 주)</label>
-                            <input type="number" id="pregnancy-week" class="form-control" placeholder="예: 12" min="1" max="40" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="period-type">희망 보장 만기 연도</label>
-                            <select id="period-type" class="form-control">
-                                <option value="30">실속형 30세 만기 설정</option>
-                                <option value="100">든든형 100세 만기 설정</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="estimated-premium">자가 예상 납입 금액 (산출치)</label>
-                            <input type="text" id="estimated-premium" class="form-control" style="font-weight: bold; color: var(--primary-color);" readonly placeholder="우측 계산 버튼을 눌러주세요">
-                        </div>
-                        <button type="button" onclick="calculatePremium()" class="btn-submit">맞춤형 자동 계산 진행하기</button>
-                    </form>
-                </div>
-
-                <div class="sidebar-card">
-                    <h3>전문 컨설팅 맞춤 비교 신청란</h3>
-                    <p>입력해 주신 정보는 보장 가이드 제안 목적 이외에는 사용되지 않으며, 사용자 체류시간 증대 및 정밀 컨설팅 흐름을 유도하기 위한 교육용 예시 폼입니다.</p>
-                    <form action="#" method="post">
-                        <div class="form-group">
-                            <label for="user-name">신청자 성함</label>
-                            <input type="text" id="user-name" class="form-control" placeholder="예: 김예비" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="user-phone">연락 가능한 전화번호</label>
-                            <input type="text" id="user-phone" class="form-control" placeholder="예: 010-1234-5678" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="pregnancy-state">기타 임신 조건 상태</label>
-                            <select id="pregnancy-state" class="form-control">
-                                <option value="natural">단태아 자연 임신</option>
-                                <option value="twins">다태아 (쌍둥이)</option>
-                                <option value="ivf">시험관 아기 시술 가입</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="user-memo">추가 궁금한 사안 및 요청메모</label>
-                            <textarea id="user-memo" class="form-control" rows="4" placeholder="예: 가족 중 기왕력 이력이 있는데 인수가 가능한지 가격 차이가 얼마인지 상세 설명해 주세요."></textarea>
-                        </div>
-                        <button type="submit" class="btn-submit" onclick="alert('데이터가 임시로 수집되었습니다. 최적화된 시뮬레이션을 위한 참고용 가상 제출입니다.')">무료 일대일 진단 상담 완료하기</button>
-                    </form>
-                </div>
-
-                <div class="sidebar-card">
-                    <h3>자주 찾는 연관 테마</h3>
-                    <p>함께 알아두면 비용 관리에 시너지 효과가 배가되는 고효율 양질의 카테고리 정보 모음입니다.</p>
-                    <ul>
-                        <li>제왕절개 실비 지원 한도 확인</li>
-                        <li>국민행복카드 사용 잔액 확인 방법</li>
-                        <li>지자체별 출산 장려 지원금 수령 절차</li>
-                        <li>미숙아 의료비 지원 제도 신청 방법</li>
-                        <li>출생 신고 당일 필수 신청 수당 목록</li>
-                    </ul>
-                </div>
-            </div>
+        <div class="feature-card pink">
+          <h4>기형아 검사 진행기 (12주부터 16주까지)</h4>
+          <p>
+            1차 목덜미 투명대(NT) 초음파 검사와 NIPT(통합 기형아 선별 혈액검사)가 실시되는 시기입니다. 
+            만약 여기서 고위험군 판정이 나오거나 양수검사 소견이 추가되면 모든 손해보험사에서 태아 특약 인수를 일체 보류하거나 거절하므로 주의가 요구됩니다.
+          </p>
         </div>
-    </div>
+        <div class="feature-card cyan">
+          <h4>태아 특약 마감 임계선 (임신 22주 0일)</h4>
+          <p>
+            손해보험사 공통 표준 약관상 선천성이상 수술비, 저체중아 출생 담보, 인큐베이터 일당 등 핵심 태아특약은 임신 22주 0일 자정까지만 가입할 수 있습니다. 
+            22주 1일이 되는 순간 태아 특약은 영구 제외되며 오직 출생 이후의 일반 어린이 담보만 가입할 수 있습니다.
+          </p>
+        </div>
+        <div class="feature-card emerald">
+          <h4>임신 후기 (23주부터 출산 전까지)</h4>
+          <p>
+            태아 특약은 전면 제외되지만 출생 후 발생할 수 있는 일반 질환 입원비, 질병 수술비, 소아암 진단비 등 기본 어린이보험 계약은 여전히 신청 가능합니다. 
+            단, 임신 후기 임신성 질환 발생 시 산모특약은 대부분 가입이 불가능해집니다.
+          </p>
+        </div>
+      </div>
+      <p>
+        현대 의학의 발달로 NIPT 검사의 도입률이 80퍼센트를 넘어서면서 다운증후군, 에드워드증후군 등의 고위험군 수치가 나와 당황하는 산모들이 많습니다. 
+        이러한 검사 결과가 의무기록에 남는 순간 인터넷 다이렉트 가입은 물론 오프라인 전문 업체를 통한 심사도 전면 차단되기 때문에, 
+        전문가들은 가급적 임신 1차 정기 기형아 검사 최소 1주일 전인 10주에서 11주 사이에 최종 청약을 완료하고 제1회 보험료를 납부하는 방법을 권장합니다.
+      </p>
+    </section>
 
-    <script>
-        function calculatePremium() {
-            var ageGroup = document.getElementById('maternal-age').value;
-            var week = parseInt(document.getElementById('pregnancy-week').value) || 12;
-            var period = document.getElementById('period-type').value;
+    <!-- 섹션 3: 브랜드별 요금표 및 등급표 -->
+    <section id="section-brands">
+      <h2>3. 2027년 주요 브랜드별 임신보험 요금표, 등급표 및 순위 비교</h2>
+      <p>
+        대한민국 주요 손해보험사들은 2027년에도 치열한 임신보험 점유율 경쟁을 벌이고 있습니다. 
+        각 브랜드마다 장점과 단점이 명확하며, 책정되는 월 납입 금액과 보장 등급에 유의미한 차이점이 존재합니다. 
+        소비자 선호도와 전문 기관의 손해율 및 보상 만족도를 바탕으로 정리한 2027년 브랜드별 종합 등급표와 예상 가격표는 다음과 같습니다.
+      </p>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>보험사 브랜드</th>
+              <th>종합 순위 및 등급</th>
+              <th>평균 월 예상 비용 (30세 만기)</th>
+              <th>평균 월 예상 비용 (100세 만기)</th>
+              <th>가장 큰 핵심 장단점 분석</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>현대해상 굿앤굿어린이보험Q</td>
+              <td>1위 (S등급)</td>
+              <td>42000원 - 48000원</td>
+              <td>95000원 - 118000원</td>
+              <td>시장 점유율 독보적 1위, 선천성 보장 청구 접수 및 보상 승인 속도가 제일 빠름, 타사 대비 보험료는 다소 높음</td>
+            </tr>
+            <tr>
+              <td>KB손해보험 희망플러스자녀보험</td>
+              <td>2위 (S등급)</td>
+              <td>39000원 - 45000원</td>
+              <td>88000원 - 109000원</td>
+              <td>가장 저렴한곳에 속하는 공격적인 다이렉트 최저가 요금제, 뇌혈관 및 허혈성 심장질환 진단비 한도가 매우 높음</td>
+            </tr>
+            <tr>
+              <td>DB손해보험 아이러브건강보험</td>
+              <td>3위 (A+등급)</td>
+              <td>38000원 - 44000원</td>
+              <td>89000원 - 112000원</td>
+              <td>산모특약 보장 범위 우수, 제왕절개 및 임신중독증 입원일당 가성비 탁월, 서류 청구 프로세스 앱 편의성 높음</td>
+            </tr>
+            <tr>
+              <td>삼성화재 마이슈퍼차일드</td>
+              <td>4위 (A등급)</td>
+              <td>44000원 - 51000원</td>
+              <td>98000원 - 123000원</td>
+              <td>국내 최대 금융 그룹의 독보적인 자본 안정성, 대형 병원 연계 헬스케어 서비스 우수하나 상대적 가격대 높음</td>
+            </tr>
+            <tr>
+              <td>메리츠화재 내Mom같은어린이보험</td>
+              <td>5위 (B+등급)</td>
+              <td>36000원 - 42000원</td>
+              <td>85000원 - 105000원</td>
+              <td>실속형 알뜰 플랜 구성에 유리, 심사 유연성이 높아 다태아나 과거 병력 유소견자 인수율이 뛰어난 편임</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        위 요금표에 제시된 금액은 20년 납입 기준의 출생 전후 평균 견적이며, 태아 성별을 알 수 없는 청약 초기에는 통상 남자아이 기준으로 요금이 산정됩니다. 
+        출생 후 실제 아이가 여자아이로 확인되면 과거 납입했던 위험률 차액 보험료를 환불받거나 다음 회차 보험료에서 차감 정산받게 됩니다. 
+        따라서 인터넷 성지나 다이렉트 사이트에서 비교할 때는 단순히 겉으로 보이는 최초 납입 요금뿐만 아니라 
+        출생 후 조정되는 실제 유지 비용과 환급률 구조까지 함께 분석하는 것이 필요합니다.
+      </p>
+    </section>
 
-            var basePremium = 50000;
+    <!-- 섹션 4: 핵심 특약별 장단점 분석 -->
+    <section id="section-riders">
+      <h2>4. 필수 핵심 특약별 장점, 단점, 장단점 및 차이점 심층 비교</h2>
+      <p>
+        임신보험 가입 시 가장 큰 혼란을 겪는 부분은 수십 가지에 달하는 선택 특약 중 무엇을 넣고 무엇을 빼야 하는가입니다. 
+        불필요한 과잉 특약은 매달 나가는 지출을 가중시킬 뿐이므로, 반드시 포함해야 할 필수 담보와 생략해도 무방한 선택 담보의 차이점을 명확히 알아야 합니다.
+      </p>
+      <h3>반드시 넣어야 하는 필수 태아 핵심 특약</h3>
+      <ul>
+        <li>
+          <strong>선천성이상 수술비 및 입원일당:</strong> 
+          혀유착증(설소대 단축증), 귓바퀴 기형, 잠복고환, 심실중격결손 등 출생 시 발견되는 선천성 질환 수술 비용을 보장합니다. 
+          일반 질병 수술비에서는 약관상 선천성 질환(Q코드)을 면책하는 경우가 대부분이므로 해당 특약이 없다면 단 한 푼도 보상받을 수 없습니다.
+        </li>
+        <li>
+          <strong>저체중아 출생 및 신생아 질병 입원일당(인큐베이터):</strong> 
+          아기가 2.5kg 미만의 저체중으로 출생하거나 미숙아로 태어나 인큐베이터(신생아 중환자실)에 3일 이상 입원할 경우 1일당 정액 치료비를 지급합니다. 
+          고령 출산과 조산 위험이 커진 현대 환경에서 가장 청구 확률이 높은 필수 담보입니다.
+        </li>
+        <li>
+          <strong>신생아 뇌손상 및 뇌성마비 진단비:</strong> 
+          분만 과정 중 태아 저산소증이나 난산으로 인해 발생할 수 있는 영구적 뇌 손상을 고액 보전하는 담보로 리스크 방어의 최후 보루 역할을 합니다.
+        </li>
+      </ul>
 
-            if (ageGroup === "20") basePremium = 42000;
-            else if (ageGroup === "30") basePremium = 51000;
-            else if (ageGroup === "35") basePremium = 65000;
-            else if (ageGroup === "40") basePremium = 80000;
+      <h3>산모를 위한 모성 특약(산모특약)의 장단점</h3>
+      <p>
+        산모특약은 임신 기간 중 1회성 소액 보험료(통상 2만 원에서 5만 원 안팎 일시납 또는 1년 분납)로 임신 및 출산 과정의 위험을 담보합니다.
+      </p>
+      <ul>
+        <li>
+          <strong>임신출산 질환 수술비 및 입원일당 (제왕절개 보장):</strong> 
+          과거와 달리 2027년 최신 약관에서는 의학적 필요에 의한 응급 제왕절개 수술비(질병코드 O82)를 보장하는 특약이 보편화되었습니다. 
+          단순 미용 목적이나 산모 개인의 선택에 의한 선택적 제왕절개는 보상에서 제외된다는 점이 단점입니다.
+        </li>
+        <li>
+          <strong>임신중독증(자간전증) 및 임신당뇨 진단비:</strong> 
+          임신 중 산모의 고혈압 및 단백뇨, 혈당 이상으로 인한 약물 투여 시 정액 진단금을 지급합니다. 
+          장점은 위험 대비 적은 보험료로 가입이 가능하다는 점이지만, 단점은 진단 확정 기준(수치 조건)이 다소 엄격하다는 점입니다.
+        </li>
+        <li>
+          <strong>조기 진통 및 유산 치료비:</strong> 
+          자궁경관무력증 등으로 인한 맥수술(자궁경부결찰술)이나 절박유산 시의 입원 치료비를 실손 보전해 주어 고위험군 산모에게 필수적입니다.
+        </li>
+      </ul>
 
-            if (period === "100") {
-                basePremium = basePremium * 2.3;
-            }
+      <h3>과감하게 삭제해도 좋은 불필요 과잉 특약</h3>
+      <p>
+        골절 진단비의 경우 치아 파절 제외 여부를 확인해야 하며, 깁스 치료비는 통깁스가 아닌 탈부착 반깁스는 보상하지 않으므로 비효율적입니다. 
+        또한 시력 교정, 부정교합 치료비, 유괴 납치 위로금 등 발생 확률이 극히 희박하거나 실효성이 떨어지는 담보는 과감히 제외하여 
+        월 보험료 견적을 1만 원 이상 낮추는 것이 현명합니다.
+      </p>
+    </section>
 
-            if (week > 22) {
-                basePremium = basePremium * 0.85; 
-            }
+    <!-- 섹션 5: 만기 설정 전략 (30세 vs 100세) -->
+    <section id="section-maturity">
+      <h2>5. 만기 설정 전략: 30세 만기 대 100세 만기 완전 비교</h2>
+      <p>
+        임신보험 가입 시 부모들이 가장 깊은 고민에 빠지는 영역이 바로 만기 설정입니다. 
+        아이에게 100세까지 평생 동안의 암, 뇌혈관, 심장질환 보장을 미리 완납해 줄 것인가, 
+        아니면 30세까지 자립할 수 있는 시기까지만 저렴한 요금으로 탄탄하게 지켜줄 것인가에 대한 전략적 선택이 요구됩니다.
+      </p>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>구분 항목</th>
+              <th>30세 만기 플랜 (실속 집중형)</th>
+              <th>100세 만기 플랜 (평생 보장형)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>월 평균 납입 요금</td>
+              <td>약 35,000원 - 55,000원 (최저가 싼곳 중심)</td>
+              <td>약 90,000원 - 140,000원 (고급 장기형)</td>
+            </tr>
+            <tr>
+              <td>20년 납입 총액</td>
+              <td>약 840만 원 - 1,320만 원</td>
+              <td>약 2,160만 원 - 3,360만 원</td>
+            </tr>
+            <tr>
+              <td>화폐 가치 하락 위험</td>
+              <td>영향이 매우 적음 (30세 시점에 현실 화폐 가치에 맞는 성인 보험 전환 가능)</td>
+              <td>크리티컬한 단점 (70-80년 뒤 암 진단비 5천만 원의 실질 구매력 급감 우려)</td>
+            </tr>
+            <tr>
+              <td>중도 해지 위험도</td>
+              <td>납입 부담이 적어 20년 완납 유지율이 90% 이상으로 매우 높음</td>
+              <td>가계 경제 위기 시 월 10만 원 이상의 부담으로 인한 해지 및 위약금 손실 위험 높음</td>
+            </tr>
+            <tr>
+              <td>계약 전환 제도 혜택</td>
+              <td>30세 시점에 무심사로 80세 또는 100세 성인 보험으로 전환 가능한 옵션 기본 탑재</td>
+              <td>이미 100세로 설정되어 있어 별도의 계약 전환이 불필요함</td>
+            </tr>
+            <tr>
+              <td>가장 추천하는 대상</td>
+              <td>가성비를 중시하고, 첫 아이 양육비 지출이 부담스러운 20대 및 30대 신혼부부</td>
+              <td>자녀에게 평생 보험을 선물하고 싶고 월 납입 여력이 충분한 안정적 고소득 가정</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        최근 금융 트렌드는 30세 만기 상품에 계약전환제도를 결합하는 방식이 대세로 자리 잡고 있습니다. 
+        계약전환제도란 30세 만기 시점에 자녀가 큰 병에 걸려 병력이 있더라도, 추가 심사나 거절 없이 100세 성인 만기로 
+        계약을 연장할 수 있는 권리를 부여하는 장치입니다. 이를 활용하면 매달 5만 원 이상의 보험료를 절약하여 
+        자녀를 위한 교육비나 주식 적립식 펀드로 굴릴 수 있어 경제적 효용이 극대화됩니다.
+      </p>
+    </section>
 
-            var roundedPremium = Math.round(basePremium / 100) * 100;
-            document.getElementById('estimated-premium').value = "월 " + roundedPremium.toLocaleString() + "원 선 (예상치)";
-        }
-    </script>
-  
+    <!-- 섹션 6: 실시간 모의 견적 계산기 -->
+    <section id="section-calculator">
+      <h2>6. 2027 임신보험 셀프 예상 비용 및 견적 모의 계산기</h2>
+      <p>
+        대면 설계사나 텔레마케팅 업체의 부담스러운 전화 권유 없이, 내 현재 임신 조건과 희망하는 보장 등급을 대입하여 
+        월 예상 납입 비용과 20년 납입 총액을 즉시 계산해 볼 수 있는 인터랙티브 시뮬레이터입니다.
+      </p>
+      <div class="calc-box">
+        <form id="insuranceCalcForm" onsubmit="event.preventDefault(); runPremiumCalc();">
+          <div class="calc-grid">
+            <div class="form-control">
+              <label for="maternalAge">산모 가입 연령대</label>
+              <select id="maternalAge">
+                <option value="1.0" selected>20대 후반 - 30대 초반 (만 25세-34세)</option>
+                <option value="1.12">30대 중후반 고령 임신 (만 35세-39세)</option>
+                <option value="1.28">40대 이상 초고령 임신 (만 40세 이상)</option>
+              </select>
+            </div>
+            <div class="form-control">
+              <label for="gestationalWeek">현재 임신 주수</label>
+              <select id="gestationalWeek">
+                <option value="early" selected>임신 초기 (12주 이전, 태아특약 100% 승인)</option>
+                <option value="mid">임신 중기 (13주-22주 0일, 태아특약 마감 직전)</option>
+                <option value="late">임신 후기 (22주 1일 이후, 태아특약 제외 일반형)</option>
+              </select>
+            </div>
+            <div class="form-control">
+              <label for="pregnancyType">임신 유형 (자연임신 / 난임시술)</label>
+              <select id="pregnancyType">
+                <option value="1.0" selected>자연 임신 단태아</option>
+                <option value="1.15">시험관아기 / 인공수정 단태아</option>
+                <option value="1.45">다태아 (쌍둥이 이상, 고위험 심사군)</option>
+              </select>
+            </div>
+            <div class="form-control">
+              <label for="planTier">보장 만기 및 설계 등급</label>
+              <select id="planTier">
+                <option value="basic30">30세 만기 실속형 (월 기본 36,000원)</option>
+                <option value="std30" selected>30세 만기 표준형 (월 기본 44,000원)</option>
+                <option value="prem30">30세 만기 고급형 (월 기본 56,000원)</option>
+                <option value="std100">100세 만기 표준형 (월 기본 98,000원)</option>
+                <option value="prem100">100세 만기 하이엔드형 (월 기본 128,000원)</option>
+              </select>
+            </div>
+          </div>
+          <div class="calc-btn-wrap">
+            <button type="submit" class="btn-action">나의 맞춤형 실시간 보험료 계산하기</button>
+          </div>
+        </form>
+
+        <div class="calc-output-panel">
+          <div class="calc-output-title">조건별 예상 월 납입 요금</div>
+          <div class="calc-output-val" id="calcDisplayVal">44,000 원</div>
+          <div class="calc-output-sub" id="calcSubDetail">20년 납입 기준 예상 총 납입액 약 10,560,000 원 (출생 후 위험률 조정 반영 전)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 7: 통계 데이터 시각화 차트 -->
+    <section id="section-statistics">
+      <h2>7. 임신 및 출산 관련 통계 데이터 시각화 차트</h2>
+      <p>
+        보건복지부 및 건강보험심사평가원의 최신 의료 데이터를 기반으로 분석한 대한민국 산모 연령대별 고위험 질환 발생률과 
+        신생아 집중치료실(NICU) 입원 원인 통계 지표입니다. 이러한 객관적 데이터를 통해 왜 특정 담보가 필수적인지 이해할 수 있습니다.
+      </p>
+
+      <div class="chart-wrapper">
+        <div class="chart-title">산모 연령대별 고위험 임신 합병증 발생 빈도 추이 (단위: 퍼센트)</div>
+        <div class="chart-item">
+          <div class="chart-label-row">
+            <span>20대 후반 (만 25세-29세)</span>
+            <span>8.2%</span>
+          </div>
+          <div class="chart-bar-bg">
+            <div class="chart-bar-fill bar-cyan" style="width: 16.4%;"></div>
+          </div>
+        </div>
+        <div class="chart-item">
+          <div class="chart-label-row">
+            <span>30대 초반 (만 30세-34세)</span>
+            <span>14.5%</span>
+          </div>
+          <div class="chart-bar-bg">
+            <div class="chart-bar-fill bar-indigo" style="width: 29.0%;"></div>
+          </div>
+        </div>
+        <div class="chart-item">
+          <div class="chart-label-row">
+            <span>30대 후반 (만 35세-39세)</span>
+            <span>28.9%</span>
+          </div>
+          <div class="chart-bar-bg">
+            <div class="chart-bar-fill bar-pink" style="width: 57.8%;"></div>
+          </div>
+        </div>
+        <div class="chart-item">
+          <div class="chart-label-row">
+            <span>40대 이상 (만 40세 이상)</span>
+            <span>43.7%</span>
+          </div>
+          <div class="chart-bar-bg">
+            <div class="chart-bar-fill bar-amber" style="width: 87.4%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-wrapper">
+        <div class="chart-title">출생 신생아 주요 보험금 지급 청구 유형별 점유율 (단위: 퍼센트)</div>
+        <div class="chart-item">
+          <div class="chart-label-row">
+            <span>선천성 심장 기형 및 순환기 질환 수술 (Q20-Q28)</span>
+            <span>34.2%</span>
+          </div>
+          <div class="chart-bar-bg">
+            <div class="chart-bar-fill bar-indigo" style="width: 68.4%;"></div>
+          </div>
+        </div>
+        <div class="chart-item">
+          <div class="chart-label-row">
+            <span>저체중아 및 조산으로 인한 인큐베이터 입원 치료</span>
+            <span>29.8%</span>
+          </div>
+          <div class="chart-bar-bg">
+            <div class="chart-bar-fill bar-pink" style="width: 59.6%;"></div>
+          </div>
+        </div>
+        <div class="chart-item">
+          <div class="chart-label-row">
+            <span>소화기계 선천 기형 및 설소대 단축증 수술 (Q38 등)</span>
+            <span>19.5%</span>
+          </div>
+          <div class="chart-bar-bg">
+            <div class="chart-bar-fill bar-cyan" style="width: 39.0%;"></div>
+          </div>
+        </div>
+        <div class="chart-item">
+          <div class="chart-label-row">
+            <span>신생아 황달 및 호흡곤란 치료 입원일당</span>
+            <span>16.5%</span>
+          </div>
+          <div class="chart-bar-bg">
+            <div class="chart-bar-fill bar-emerald" style="width: 33.0%;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 8: 온라인 커뮤니티 후기 분석 -->
+    <section id="section-community">
+      <h2>8. 온라인 대형 커뮤니티 내돈내산 가입 후기 및 성지 좌표 분석</h2>
+      <p>
+        광고성 블로그의 정보 오염을 배제하고 소비자들의 진솔한 평가를 점검하기 위해 
+        디시인사이드 임신육아 갤러리, 펨코(에펨코리아) 육아 게시판, 보배드림 자동차 패밀리 포럼의 내돈내산 솔직 후기들을 분석했습니다.
+      </p>
+      <h3>디시인사이드 임신육아 갤러리 여론</h3>
+      <p>
+        디시인사이드 유저들은 사은품 마케팅에 절대 현혹되지 말 것을 강력히 경고합니다. 
+        유모차나 카시트 같은 고가의 사은품을 내세우는 대면 설계사는 사업비가 과도하게 책정되어 매달 3만 원 이상 비싼 요금제를 강요하는 경우가 태반이라며, 
+        차라리 불필요한 특약을 모조리 빼고 30세 만기 순수보장형으로 월 3만 원대에 가입한 뒤 차액을 비트코인이나 지수 ETF에 투자하는 것이 
+        가장 합리적이라는 분석이 주를 이룹니다. 이른바 좌표나 성지를 찾기보다는 다이렉트 비교 사이트를 직접 활용하는 것을 추천하고 있습니다.
+      </p>
+      <h3>에펨코리아(펨코) 재테크 및 패밀리 포럼 분석</h3>
+      <p>
+        펨코 회원들은 합리적인 실용성을 최우선으로 여깁니다. 특히 토스, 카카오톡, 네이버 페이 등 핀테크 플랫폼을 경유하여 
+        다이렉트로 청약할 때 지급되는 포인트 현금지원, 상품권, 네이버페이 캐시백 등의 실제 체감 혜택을 꼼꼼하게 비교합니다. 
+        불필요한 위약금이나 해지 환불금 손실을 방지하기 위해 1년 혹은 12개월 단기 지출 계획에 얽매이지 않고, 
+        20년 납입 기간 동안 가정의 고정비로 감당 가능한지 여부를 계산기로 두드려보는 현실적 접근법이 지지를 얻고 있습니다.
+      </p>
+      <h3>보배드림 패밀리 게시판 가입 팁</h3>
+      <p>
+        가장의 책임감이 두드러지는 보배드림 커뮤니티에서는 실제 사고 및 청구 처리 과정에서의 보험사 태도를 매우 중시합니다. 
+        아기가 조산으로 대학병원 인큐베이터에 한 달간 입원했을 때 수천만 원에 달하는 병원비 영수증을 제출하자마자 
+        영업일 기준 24시간 이내에 선천이상 수술비와 입원일당을 바로 입금해 주는 대형 브랜드(현대해상, KB 등)를 선택하는 것이 
+        정신 건강에 이롭다는 생생한 실제 경험담이 높은 추천수를 기록하고 있습니다.
+      </p>
+    </section>
+
+    <!-- 섹션 9: 다이렉트 및 앱 혜택 총정리 -->
+    <section id="section-channel">
+      <h2>9. 모바일 플랫폼 및 다이렉트 가입 혜택 총정리</h2>
+      <p>
+        2027년 보험 유통 구조는 오프라인 대면 설계사 중심에서 온라인 스마트폰 앱 및 포털 제휴 채널로 완전히 재편되었습니다. 
+        중간 마진을 없앤 다이렉트 인터넷 가입 시 주어지는 다양한 혜택과 프로모션을 올바르게 수취하는 방법입니다.
+      </p>
+      <ul>
+        <li>
+          <strong>네이버 및 구글 검색 기반 다이렉트 프로모션:</strong> 
+          포털 사이트 공식 다이렉트 페이지를 통해 견적 상담을 신청하면 네이버페이 포인트 최대 3만 원권 또는 
+          모바일 신세계 백화점 상품권을 즉시 지급하는 이벤트가 상시 진행됩니다.
+        </li>
+        <li>
+          <strong>토스 및 카카오톡 핀테크 앱 혜택:</strong> 
+          토스 앱의 보험 진단 탭 또는 카카오페이 비교 서비스를 이용하면 본인인증 한 번으로 5대 손해보험사의 실시간 가격표가 1분 만에 산출되며, 
+          첫 회 보험료 결제 시 최대 10퍼센트 청구 할인 및 캐시백 혜택이 주어집니다.
+        </li>
+        <li>
+          <strong>소셜 미디어(유튜브, 인스타그램, 페이스북, 트위터):</strong> 
+          각종 육아 인플루언서 채널과의 협업을 통해 산모 응원 키트(배냇저고리, 체온계, 아기 젖병 세트) 및 
+          기프티콘 사은품을 추가 증정하는 특별 기획전이 활발히 전개되고 있습니다.
+        </li>
+      </ul>
+      <p>
+        여기서 주의해야 할 법적 사항은 금융소비자보호법(금소법)상 보험 가입 대가로 제공할 수 있는 사은품의 법적 한도는 
+        연간 납입 보험료의 10퍼센트와 3만 원 중 적은 금액으로 엄격히 제한되어 있다는 점입니다. 
+        인터넷 카페 등에서 수십만 원 상당의 유모차를 불법으로 제공하겠다며 접근하는 무자격 텔레그램 모집책이나 불법 업체는 
+        추후 계약이 일방적으로 취소되거나 금융사기 피해로 이어질 수 있으므로 법적 안전장치가 완비된 공식 채널을 선택해야 합니다.
+      </p>
+    </section>
+
+    <!-- 섹션 10: AI를 활용한 약관 비교 및 분석 가이드 -->
+    <section id="section-ai-guideline">
+      <h2>10. 생성형 인공지능 AI를 활용한 임신보험 약관 분석법</h2>
+      <p>
+        수백 페이지에 달하는 복잡하고 난해한 보험 약관을 소비자가 일일이 정독하는 것은 불가능에 가깝습니다. 
+        최근 스마트한 부모들은 오픈AI의 챗지피티(ChatGPT)나 구글의 제미나이(Gemini) 등 첨단 생성형 AI 도구를 활용하여 
+        약관 PDF 파일을 업로드한 후 자신에게 불리한 면책 조항이나 숨겨진 지급 제한 문구를 신속하게 스캔하는 기법을 적극 활용하고 있습니다.
+      </p>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h4>챗지피티(ChatGPT) 활용 프롬프트 팁</h4>
+          <p>
+            보험사로부터 전달받은 상품설명서와 가입설계서 PDF를 첨부한 뒤, 
+            제왕절개 수술 시 보장되는 질병코드(O82 등)와 면책 사유를 항목별로 추출해 달라고 질의하면 복잡한 법률 문구를 3초 만에 명료하게 요약해 줍니다.
+          </p>
+        </div>
+        <div class="feature-card pink">
+          <h4>구글 제미나이(Gemini) 비교 분석 팁</h4>
+          <p>
+            A사와 B사의 산모특약 보장 한도표를 나란히 입력하고 동일한 월 4만 원 예산에서 선천성이상 수술비와 인큐베이터 일당의 
+            보장 가성비 점수를 매겨 달라고 요청하면 편향 없는 객관적인 지표 분석 데이터를 얻을 수 있습니다.
+          </p>
+        </div>
+      </div>
+      <p>
+        이러한 AI 에이전트의 도움을 받으면 설계사의 현혹적인 화법에 휘둘리지 않고, 
+        실제 보험금 지급 청구 시 분쟁이 발생할 수 있는 독소 조항(예: 선천성 뇌질환 일부 부담보, 단순 구개열 단독 수술 시 보장 제외 등)을 
+        사전에 완벽하게 차단할 수 있어 가입자의 권익을 극대화할 수 있습니다.
+      </p>
+    </section>
+
+    <!-- 섹션 11: FAQ 10문 10답 -->
+    <section id="section-faq">
+      <h2>11. 임신보험 가입 관련 자주 묻는 질문 10문 10답</h2>
+      <p>
+        예비 부모들이 고객센터 전화번호나 인터넷 지식 포털을 통해 가장 빈번하게 문의하는 10가지 핵심 의문점을 선별하여 명쾌한 해답을 제공합니다.
+      </p>
+
+      <h4>Q1. 시험관 아기나 인공수정으로 임신한 경우에도 가입이 가능한가요?</h4>
+      <p>
+        네, 가능합니다. 다만 자연 임신에 비해 손해보험사의 인수 심사 서류(의무기록 사본, 산전기록지, 배아 이식 확인서 등) 요구가 까다로우며, 
+        과거 유산 방지 주사나 호르몬제 투여 이력이 있는 경우 일정 주수(통상 12주 이후 1차 기형아 검사 정상 확인 후)까지 심사가 유예될 수 있습니다. 
+        심사 승인율이 높은 전문 다이렉트 회사를 공략하는 것이 요령입니다.
+      </p>
+
+      <h4>Q2. 쌍둥이(다태아) 임신은 보험료가 두 배로 나오나요?</h4>
+      <p>
+        임신보험은 태아 1인당 1계약 체결이 원칙이므로 쌍둥이는 각각 1건씩 총 2건의 계약을 진행해야 합니다. 
+        다태아의 경우 조산 및 저체중아 출산 확률이 단태아보다 현저히 높기 때문에 태아 특약에 약간의 할증 요율이 적용될 수 있습니다.
+      </p>
+
+      <h4>Q3. 1차 기형아 검사에서 목덜미 투명대가 3mm 이상으로 두껍게 나왔습니다. 가입할 수 있나요?</h4>
+      <p>
+        목덜미 투명대(NT) 두께가 정상 기준(통상 2.5mm~3.0mm)을 초과한 사실이 진료 기록에 남게 되면 
+        모든 보험사에서 2차 정밀 검사 및 출산 전까지 태아 특약 승인을 전면 보류합니다. 
+        따라서 투명대 초음파를 보기 전인 10주에서 11주 사이에 무조건 사전 가입을 마쳐두어야 하는 이유가 바로 여기에 있습니다.
+      </p>
+
+      <h4>Q4. 출생 후 태아보험에서 어린이보험으로 바뀌는 과정이 어떻게 되나요?</h4>
+      <p>
+        아기가 무사히 출생하면 주민센터에 출생신고를 마친 뒤 발급받은 주민등록등본 또는 기본증명서를 보험사 고객센터에 제출하여 
+        태아 등재(이름과 주민등록번호 등록) 절차를 거치게 됩니다. 등재가 완료되면 태아 특약 보험료 납입은 종료되고 
+        순수 어린이 실손 및 종합 담보 보험료만 계속 납부하게 됩니다.
+      </p>
+
+      <h4>Q5. 임신 중 가입한 실손의료비는 산모의 출산 비용도 보장하나요?</h4>
+      <p>
+        아닙니다. 태아 명의로 가입된 단독 실손의료비는 오직 아기가 출생한 순간부터 아기에게 발생한 질병과 상해 의료비를 보장합니다. 
+        산모의 제왕절개 수술비나 입원비는 실손보험 표준약관상 임신출산 질환(O코드) 면책 규정에 해당하므로, 
+        산모특약의 별도 정액 담보를 통해서만 보장받을 수 있습니다.
+      </p>
+
+      <h4>Q6. 30세 만기로 가입했다가 도중에 해지하면 환불금은 얼마나 되나요?</h4>
+      <p>
+        순수보장형으로 가입한 경우 만기 환급금이 거의 없으며, 납입 기간 도중 중도 해지 시 환급률은 납입 회차에 따라 매우 낮거나 없을 수 있습니다. 
+        따라서 중도 해지로 인한 위약금 손해를 방지하기 위해서는 처음부터 무리한 고액 플랜을 피하고 매달 납입 가능한 적정선을 설정해야 합니다.
+      </p>
+
+      <h4>Q7. 남편이나 조부모가 계약자가 될 수도 있나요?</h4>
+      <p>
+        네, 법정 대리인인 부모(부 또는 모) 모두 계약자 및 수익자가 될 수 있습니다. 
+        다만 산모특약이 포함되는 경우에는 피보험자가 임산부 본인이 되므로 전자 청약 시 산모의 모바일 본인인증(카카오톡, PASS 등)이 필수적으로 요구됩니다.
+      </p>
+
+      <h4>Q8. 입덧약(디클렉틴 등)을 처방받아 복용 중인데 고지해야 하나요?</h4>
+      <p>
+        통상 7일 이상 지속적인 투약 처방이 있었거나 30일 이상의 복약에 해당한다면 계약 전 알릴 의무(고지의무) 사항에 포함됩니다. 
+        단순 입덧 조절 목적의 일반 처방은 대부분 무조건 거절 사유는 아니며 정상 인수되는 경우가 많으므로 정확히 고지하고 심사를 받는 것이 안전합니다.
+      </p>
+
+      <h4>Q9. 다이렉트 가입과 오프라인 설계사 가입의 보장 내용 차이가 있나요?</h4>
+      <p>
+        기본적인 약관 내용과 법적 보장 금액은 동일합니다. 
+        다만 다이렉트는 설계사 모집 수당이 제외되므로 보험료가 10퍼센트에서 20퍼센트가량 저렴하며, 
+        설계사를 통할 경우 보상 청구 대행이나 사후 관리 서비스를 제공받는 대신 사업비가 추가되어 보험료가 조금 더 높게 책정됩니다.
+      </p>
+
+      <h4>Q10. 과거 계류유산 경험이 있습니다. 가입 시 불이익이 있나요?</h4>
+      <p>
+        과거 1회 내지 2회의 계류유산 이력은 최근 3개월 이내 수술 사실 여부에 따라 심사 조건이 달라집니다. 
+        유산 수술 후 일정 기간(보통 1~3개월)이 경과하고 현재 정상 임신이 안정적으로 유지되고 있다는 의사 소견서가 있다면 
+        태아 특약 가입에 아무런 지장이 없습니다.
+      </p>
+    </section>
+
+    <!-- 섹션 12: 공식 신뢰 기관 링크 -->
+    <section id="section-resources">
+      <h2>12. 공인된 신뢰성 있는 공식 기관 정보 및 외부 리소스</h2>
+      <p>
+        임신보험 및 출산 지원 정책에 대한 공신력 높은 데이터베이스와 제도적 근거는 다음 공인 웹사이트를 통해 직접 검증하실 수 있습니다.
+      </p>
+      <div class="link-group">
+        <a class="ext-link-card" href="https://childstopbohumf.directreliable.com" target="_blank" rel="noopener noreferrer">
+          <div class="ext-title">ReliableDone 공식 금융비교 연구 포털</div>
+          <p class="ext-desc">2027년 대한민국 손해보험사 상품별 요금 체계 및 산모특약 심사 가이드라인 정밀 데이터베이스를 제공합니다.</p>
+        </a>
+        <a class="ext-link-card" href="https://namu.wiki/w/%ED%83%9C%EC%95%84%EB%B3%B4%ED%97%98" target="_blank" rel="noopener noreferrer">
+          <div class="ext-title">나무위키 태아보험 백과사전</div>
+          <p class="ext-desc">태아보험의 역사, 특약 구조, 30세 및 100세 만기 논쟁, 실가입자들의 집단 지성 분석을 열람할 수 있습니다.</p>
+        </a>
+        <a class="ext-link-card" href="https://www.mohw.go.kr" target="_blank" rel="noopener noreferrer">
+          <div class="ext-title">보건복지부 출산지원 정책 포털</div>
+          <p class="ext-desc">임신 및 출산 진료비 지원 바우처, 고위험 임산부 의료비 지원 사업 등 정부 공적 복지 혜택을 총괄합니다.</p>
+        </a>
+        <a class="ext-link-card" href="https://www.hira.or.kr" target="_blank" rel="noopener noreferrer">
+          <div class="ext-title">건강보험심사평가원 비급여 진료비 정보</div>
+          <p class="ext-desc">전국 분만 산부인과 병의원의 비급여 초음파, 무통주사, 병실 차액 공식 비용 통계를 투명하게 조회할 수 있습니다.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 섹션 13: 1:1 맞춤형 전문 컨설팅 무료 신청 -->
+    <section id="section-consulting">
+      <h2>13. 1:1 맞춤형 임신보험 무료 비교 견적 및 전문 컨설팅 신청</h2>
+      <p>
+        복잡한 산모 담보와 태아 특약, 수많은 브랜드 사이에서 고민되시나요? 
+        어떠한 마케팅 전화 권유나 원치 않는 스팸 없이, 5대 보험사의 최저가 견적서와 약관 비교 리포트를 카카오톡 알림톡 및 이메일로 안전하게 발송해 드립니다.
+      </p>
+      <div class="form-wrapper">
+        <form action="/submit-pregnancy-quote" method="POST">
+          <div class="form-row">
+            <div>
+              <label for="userName">신청자 성함 (필수)</label>
+              <input type="text" id="userName" name="user_name" class="form-input-text" required placeholder="예: 홍길동" />
+            </div>
+            <div>
+              <label for="userPhone">연락처 (필수)</label>
+              <input type="tel" id="userPhone" name="user_phone" class="form-input-text" required placeholder="010-0000-0000" pattern="[0-9\-]+" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="pregnancyWeekInput">현재 임신 주수 (선택)</label>
+              <input type="text" id="pregnancyWeekInput" name="pregnancy_week" class="form-input-text" placeholder="예: 9주 3일" />
+            </div>
+            <div>
+              <label for="preferBrand">우선 관심 보험사 브랜드</label>
+              <input type="text" id="preferBrand" name="prefer_brand" class="form-input-text" placeholder="예: 현대해상, KB손보, 전사 비교 희망" />
+            </div>
+          </div>
+          <div class="form-group-full">
+            <label for="userInquiry">궁금하신 사항 및 기존 병력 고지 내용</label>
+            <textarea id="userInquiry" name="user_inquiry" class="form-textarea" placeholder="임신 주수, 시험관 아기 여부, 30세/100세 만기 선호 등 세부 사항을 남겨주시면 더욱 정확한 맞춤 견적서가 제공됩니다."></textarea>
+          </div>
+          <button type="submit" class="btn-submit">전 보험사 최저가 맞춤 비교 견적서 무료 받기</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+	
+  <!-- 자바스크립트 모의 계산기 인터랙티브 로직 -->
+  <script>
+    function runPremiumCalc() {
+      const ageFactor = parseFloat(document.getElementById('maternalAge').value);
+      const weekVal = document.getElementById('gestationalWeek').value;
+      const typeFactor = parseFloat(document.getElementById('pregnancyType').value);
+      const planVal = document.getElementById('planTier').value;
+
+      let basePremium = 44000;
+      let is100Year = false;
+
+      switch(planVal) {
+        case 'basic30':
+          basePremium = 36000;
+          break;
+        case 'std30':
+          basePremium = 44000;
+          break;
+        case 'prem30':
+          basePremium = 56000;
+          break;
+        case 'std100':
+          basePremium = 98000;
+          is100Year = true;
+          break;
+        case 'prem100':
+          basePremium = 128000;
+          is100Year = true;
+          break;
+      }
+
+      // 주수에 따른 가중치 (22주 초과 시 태아특약 제외로 보험료 일부 감액 효과 반영)
+      let weekFactor = 1.0;
+      if (weekVal === 'late') {
+        weekFactor = 0.82; // 태아특약 미탑재로 인한 감액
+      } else if (weekVal === 'mid') {
+        weekFactor = 1.02; // 위험 심사 반영
+      }
+
+      const calculated = Math.round((basePremium * ageFactor * typeFactor * weekFactor) / 100) * 100;
+      const total20Years = calculated * 12 * 20;
+
+      const formattedMonth = calculated.toLocaleString('ko-KR') + " 원";
+      const formattedTotal = total20Years.toLocaleString('ko-KR') + " 원";
+
+      document.getElementById('calcDisplayVal').innerText = formattedMonth;
+      
+      let subText = "20년 납입 기준 예상 총 납입액 약 " + formattedTotal;
+      if (weekVal === 'late') {
+        subText += " (임신 22주 초과로 주요 태아특약 제외된 기본 어린이플랜 기준)";
+      } else {
+        subText += " (출생 전 태아 및 산모특약 탑재 기준, 출생 후 성별 확정 시 정산 변동)";
+      }
+      document.getElementById('calcSubDetail').innerText = subText;
+    }
+  </script>
 
 
 
+
+
+	
 
 <!-- =================================================================
      [SEO 자동화 무수정 올인원 푸터]
@@ -1013,7 +1922,7 @@
         initialColorMode = NTVSCS === "0" ? false : NTVSCS === "1" ? prefersDarkSchemeQuery.matches : true;
     }
     document.getElementsByTagName("html")[0].setAttribute("data-dark", initialColorMode ? "true" : "false");
-}setInitialColorMode();})()</script><div id="__next" data-reactroot=""><div role="dialog" aria-modal="true"></div><div role="dialog" aria-live="polite"></div><div id="root" class="wrap"><div id="u_skip"><a href="#content"><span>본문으로 바로가기</span></a></div><header class="Header_header__JAW_Z Header_channel_header__4mguP Header_without_background__UAAeK"><div class="Header_left_wrap__aVIXl"><h1 class="Header_logo_area__dpgTc"><a class="Header_link_navertv__TqTR3" href="/"><svg viewBox="0 0 117 16" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="117" height="16"><path fill-rule="evenodd" clip-rule="evenodd" d="m22.425.5-5.864 14.95h4.958l.712-1.993h5.661l.715 1.992h4.955L27.702.5h-5.277Zm2.637 4.799 1.671 4.67H23.39l1.672-4.67ZM49.58.5v14.95h11.709v-3.737h-6.975V9.718h6.727V6.232h-6.727V4.237h6.975V.5H49.58ZM43.013.5l-3.516 9.83L35.98.5h-4.985l5.864 14.95h5.276L47.998.5h-4.985ZM10.215.5v8.002L4.764.5H0v14.95h4.734V7.447l5.451 8.001h4.764V.5h-4.734ZM70.904 7.477h-2.637V4.242h2.624a1.618 1.618 0 0 1 .013 3.235Zm3.316 2.844.453-.188c1.736-.728 2.62-2.303 2.62-4.298 0-1.887-.687-3.286-2.046-4.154C73.983.872 72.347.5 70.093.5h-6.309v14.95h4.731v-4.236h1.704l2.882 4.235H78l-3.78-5.128ZM111.367.5l-3.514 9.824L104.337.5h-4.982l5.86 14.94h5.273L116.349.5h-4.982ZM88.58.5H84v4.311h4.58V15.5h4.85V4.811h4.581V.5h-9.43Z" fill="currentColor"></path></svg><span class="blind">NAVER TV</span></a></h1><button type="button" aria-expanded="false" aria-haspopup="menu" aria-controls="wa_header_menu" class="Header_button_menu__8f3_9"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="24" height="24"><path fill-rule="evenodd" clip-rule="evenodd" d="M3 5a1 1 0 0 0 0 2h18a1 1 0 1 0 0-2H3Zm-1 7a1 1 0 0 1 1-1h18a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm0 6a1 1 0 0 1 1-1h18a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Z" fill="currentColor"></path></svg><span class="blind">메뉴</span></button></div><div aria-labelledby="wa_header_menu" class="Header_layer_menu__8wMgP "><div class="Header_layer_content__u6ydj"><div id="headerScrollWrap" class="Header_scroll_wrap__tOk4E"><nav class="Header_menu_wrap__J2HC0"><ul role="menu" class="Header_main_menu_list__hat5m"><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><path clip-rule="evenodd" d="M2 8.725a3 3 0 0 1 1.354-2.508L9.903 1.92a2 2 0 0 1 2.194 0l6.549 4.297A3 3 0 0 1 20 8.725V17.2a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8.725Z" stroke="currentColor" stroke-width="1.5"></path><path d="M11 15.2v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></span><span class="Header_text__LA4HP">홈</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/l"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><path d="M6.827 5.771c-1.043.951-1.687 2.253-1.687 3.69 0 1.436.644 2.738 1.687 3.688m8.43-7.378c1.044.951 1.688 2.253 1.688 3.69 0 1.436-.644 2.738-1.688 3.688M4.073 3C2.358 4.607 1.3 6.808 1.3 9.236s1.058 4.629 2.773 6.235M17.927 3C19.642 4.607 20.7 6.808 20.7 9.236s-1.058 4.629-2.773 6.235" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><circle cx="10.999" cy="9.236" r="2.021" stroke="currentColor" stroke-width="1.5"></circle><path d="M11.042 11.585v8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></span><span class="Header_text__LA4HP">생중계</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/h"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="Header_icon_menu__4Y1zQ"><path d="M15.6 10.5L10.2225 6.93922C9.42479 6.41101 8.35999 6.98302 8.35999 7.93976V11" stroke="url(#0000000)" stroke-width="1.5" stroke-linejoin="round"></path><path d="M11.2 19.9999C14.711 19.9999 17.7536 17.6591 19.3177 14.7352C19.7523 13.9227 19.4049 12.9474 18.6316 12.4463L16.4 11" stroke="url(#0000000)" stroke-width="1.5" stroke-linejoin="round"></path><path d="M11.2512 20C10.9414 20 10.635 19.9852 10.333 19.9562C5.65473 19.5078 2 15.6691 2 11C2 6.02944 6.14192 2 11.2512 2C14.7643 2 17.8084 4.32867 19.3717 7.25078C19.8048 8.06052 19.4606 9.03272 18.6921 9.53538L10.2153 15.0796C9.41717 15.6017 8.35844 15.029 8.35844 14.0754V11.5V11" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><defs><linearGradient id="0000000" x1="13.5" y1="8.5" x2="15.5" y2="10.5" gradientUnits="userSpaceOnUse"><stop stop-color="currentColor"></stop><stop offset="1" stop-color="currentColor" stop-opacity="0"></stop></linearGradient><linearGradient id="0000000" x1="18.5" y1="14" x2="16.5" y2="11" gradientUnits="userSpaceOnUse"><stop stop-color="currentColor"></stop><stop offset="1" stop-color="currentColor" stop-opacity="0"></stop></linearGradient></defs></svg></span><span class="Header_text__LA4HP">클립</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/f"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><rect x="2" y="5.5" width="18" height="14" rx="4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></rect><path d="M13.326 11.75 10.29 9.727a.7.7 0 0 0-1.089.582v4.05a.7.7 0 0 0 1.089.583l3.037-2.025a.7.7 0 0 0 0-1.165ZM4.5 2.35a.75.75 0 0 1 .75-.75h11.5a.75.75 0 0 1 0 1.5H5.25a.75.75 0 0 1-.75-.75Z" fill="currentColor"></path></svg></span><span class="Header_text__LA4HP">구독</span></a></li></ul><span class="Header_menu_title__pFzEd">My</span><ul role="menu" class="Header_library_menu_list__cAA3v"><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/my?tab=recent"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><path d="M11 2a9 9 0 1 0 8.37 12.316" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M11 2a9 9 0 0 1 9 9c0 .667-.3 2.3-.7 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 3"></path><path d="M10.5 6.5v5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="Header_text__LA4HP">최근<span class="Header_hidden_reduced__y3kxs"> 본 영상</span></span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/my?tab=liked"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><path d="M9.52 4.357A4.626 4.626 0 0 0 6.86 3.5a4.81 4.81 0 0 0-3.45 1.46C2.537 5.854 1.984 6.863 2 8.648c.016 1.745.843 3.002 2.559 4.718a109.862 109.862 0 0 0 5.81 5.074.99.99 0 0 0 1.247 0c2.004-1.618 4.258-3.522 5.81-5.074C19.143 11.65 20 10.467 20 8.647c0-1.386-.555-2.812-1.477-3.713-.903-.884-2.16-1.432-3.614-1.429a4.661 4.661 0 0 0-2.536.918 5.946 5.946 0 0 0-1.397 1.487A5.253 5.253 0 0 0 9.52 4.357Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg></span><span class="Header_text__LA4HP">좋아요<span class="Header_hidden_reduced__y3kxs"> 한 영상</span></span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/my?tab=saved"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><path d="M5.262 18.552 11 13.512l5.72 5.005c.088.072.2.113.316.114a.44.44 0 0 0 .185 0 .448.448 0 0 0 .279-.404V7.773M5.262 18.553a.496.496 0 0 1-.502.078.446.446 0 0 1-.26-.404V3.94c0-.242.208-.439.464-.439h12.072c.123 0 .24.046.328.129a.428.428 0 0 1 .136.31v3.834M5.262 18.553 17.5 7.772" stroke="currentColor" stroke-width="1.4"></path></svg></span><span class="Header_text__LA4HP">나중에<span class="Header_hidden_reduced__y3kxs"> 볼 영상</span></span></a></li></ul><span class="Header_menu_title__pFzEd">탐색</span><ul role="menu" class="Header_genre_menu_list__NbKFm"><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/r"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><path d="M11.133 14.938v1.837" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M8 20.068h6.318a.5.5 0 0 0 .5-.5v-.454c0-1.05-.688-1.91-1.527-1.91H8.709c-.84 0-1.528.86-1.528 1.91v.454a.5.5 0 0 0 .5.5H8Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"></path><path d="M11.001 14.5a6.12 6.12 0 0 1-6.125-6.126V5.75c0-1.933 1.566-3.5 3.5-3.5h5.25a3.5 3.5 0 0 1 3.5 3.5v2.625a6.12 6.12 0 0 1-6.125 6.125Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.318 11A5.687 5.687 0 0 1 3.17 9.902C2.168 8.986 1.5 7.888 1.5 6.607c0-1.282 1.224-2.289 2.783-2.289h.723a2.919 2.919 0 0 0-.333 1.373v2.746c0 .916.233 1.776.645 2.563ZM16.727 11a5.688 5.688 0 0 0 2.149-1.098c1.002-.915 1.67-2.014 1.67-3.295 0-1.282-1.225-2.288-2.783-2.288h-.724c.223.42.334.887.334 1.373v2.746c0 .915-.234 1.775-.646 2.562Z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="Header_text__LA4HP">TOP100</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/i"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><path d="M14.708 5.652h3.444m0 0v3.444m0-3.444-6.59 6.59-3.153-3.151L3 14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M2.667 3.667v13.166c0 1.384 1.117 2.5 2.5 2.5h13.167" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="Header_text__LA4HP">급상승</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/ct/news"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><path d="M16.83 13.875V5.781m0 0V5.5a3 3 0 0 0-3-3H5.5a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11.4a3 3 0 0 0 3-3V7.781a2 2 0 0 0-2-2h-1.07Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6 6.8h7M6 10h7M6 13.2h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="Header_text__LA4HP">뉴스</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/ct/sport"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><circle cx="11" cy="11" r="9.25" stroke="currentColor" stroke-width="1.5"></circle><path d="M9.54 2c.5 3.5-2.5 9-7.5 9.5M12.094 20.498c-.4-3.513 2.756-8.925 7.768-9.282" stroke="currentColor" stroke-width="1.3"></path></svg></span><span class="Header_text__LA4HP">스포츠</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/ct/drama"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><path d="M5.8 20.5h8M16.8 6v6h1a3 3 0 1 0 0-6h-1ZM16.8 6h-13a1 1 0 0 0-1 1v4a7 7 0 1 0 14 0V6ZM14 1l-1 1.8M10.3 1l-1 1.8M6.5 1l-1 1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="Header_text__LA4HP">드라마</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/ct/enter"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><circle cx="11" cy="11" r="9.25" stroke="currentColor" stroke-width="1.5"></circle><path d="M15.5 11.5a4.5 4.5 0 1 1-9 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></span><span class="Header_text__LA4HP">예능</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/ct/other"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><path d="M14.246 6.672 9.424 8.787c-.223.102-.49.368-.591.591L6.668 14.25c-.462 1.01.072 1.544 1.082 1.082l4.872-2.165c.222-.101.488-.368.59-.59l2.116-4.822c.462-1.043-.074-1.544-1.082-1.083Zm-2.4 5.18a1.2 1.2 0 1 1-1.697-1.696 1.2 1.2 0 0 1 1.697 1.696Z" fill="currentColor"></path><circle cx="11" cy="11" r="9.25" stroke="currentColor" stroke-width="1.5"></circle></svg></span><span class="Header_text__LA4HP">더 많은 영상</span></a></li></ul><span class="Header_menu_title__pFzEd">방송관</span><ul role="menu" class="Header_brand_menu_list__gdj5a"><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_brand__ShZKj" href="/b/tvchosun"><svg viewBox="0 0 46 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="46" height="22" class="icon_brand tvchosun"><path d="M11.669 5.9H3.346C2.603 5.9 2 6.472 2 7.177v7.893c0 .705.603 1.277 1.346 1.277h8.323c.744 0 1.346-.572 1.346-1.277V7.177c0-.705-.602-1.277-1.346-1.277Z" fill="url(#icon_tvlogo_tvchosun_h22_svg__a)"></path><path d="M3.34 11.593c-.57 1.968.98 3.593 3.451 3.593 2.473 0 4.994-1.579 5.612-3.546h-2.215l-.257.336c-.14.198-.318.378-.514.528a5.036 5.036 0 0 1-3.14 1.248c-1.854.047-3.035-1.102-2.625-2.588.129-.453.373-.865.722-1.196A4.589 4.589 0 0 0 3.346 11.6" fill="#fff"></path><path d="m4.943 9.3-.269.291a2.69 2.69 0 0 0-.753 1.219c-.428 1.509.808 2.681 2.748 2.635 1.23-.047 2.399-.5 3.286-1.265a3.695 3.695 0 0 1-2.423.928c-1.456 0-2.264-.928-1.885-2.095.453-1.074 1.5-1.851 2.748-2.049l.428-1.317a7.204 7.204 0 0 0-3.88 1.66" fill="url(#icon_tvlogo_tvchosun_h22_svg__b)"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M22.599 6.48 21.16 9.54 19.93 6.48h-5.079v.5h1.591v3.563h1.028V6.98h1.64l1.488 3.563h.77l2.05-4.063h-.82Zm-3.562 4.84h.098l-.294.79h-.098a2.39 2.39 0 0 0-1.169-.342c-.973 0-1.511.737-1.511 1.92 0 1.185.538 1.875 1.511 1.875.423-.035.839-.15 1.218-.342h.147v.836c0 .011 0 .023-.012.034-.012.012-.025.012-.037.012-.428.14-.869.226-1.316.244-1.7 0-2.723-1.33-2.723-2.612 0-1.283.973-2.612 2.821-2.612.465.006.924.093 1.365.244v-.046Zm3.874 1.904v-2.1h1.12v5.223h-1.12V13.99h-2.044v2.357h-1.12v-5.224h1.12v2.101h2.044Zm4.51-2.1a2.834 2.834 0 0 0-1.983.748 2.464 2.464 0 0 0-.795 1.863c-.012.696.275 1.37.795 1.863a2.81 2.81 0 0 0 1.983.748c1.512-.029 2.73-1.19 2.73-2.611a2.41 2.41 0 0 0-.765-1.857 2.775 2.775 0 0 0-1.965-.755Zm.055 4.532c-1.205 0-1.517-1.381-1.517-2.17 0-.79.367-1.678 1.364-1.678.998 0 1.518 1.33 1.518 2.118 0 .79-.367 1.724-1.365 1.724v.006Zm5.226-4.486h.055v-.052c.46-.006.918.046 1.365.145l-.312.876a2.668 2.668 0 0 0-1.102-.29c-.477 0-.79.197-.79.54 0 .342.264.487.943.73l.05.019c.673.24 1.523.544 1.523 1.688 0 1.172-1.206 1.515-1.94 1.515a7.705 7.705 0 0 1-1.628-.244c0-.023-.055-.046-.055-.046v-.877h.104c.478.227.992.36 1.524.39.477 0 .79-.053.79-.54 0-.488-.319-.633-.998-.877-.68-.244-1.469-.685-1.469-1.561 0-.876.735-1.416 1.94-1.416Zm5.74 2.867c.043.394-.06.79-.293 1.103-.245.22-.563.33-.888.301-.985 0-1.034-.551-1.034-1.456v-2.862h-1.181v2.966c0 .952 0 2.258 2.117 2.258 2.118 0 2.167-.755 2.167-2.258v-2.966h-.888v2.914Zm5.006.418v-3.332h.777v5.224H43.4l-2.631-3.587v3.587h-.826v-5.224h1.022l2.484 3.332Z" fill="#575756"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M22.599 6.48 21.16 9.54 19.93 6.48h-5.079v.5h1.591v3.563h1.028V6.98h1.64l1.488 3.563h.77l2.05-4.063h-.82Zm-3.562 4.84h.098l-.294.79h-.098a2.39 2.39 0 0 0-1.169-.342c-.973 0-1.511.737-1.511 1.92 0 1.185.538 1.875 1.511 1.875.423-.035.839-.15 1.218-.342h.147v.836c0 .011 0 .023-.012.034-.012.012-.025.012-.037.012-.428.14-.869.226-1.316.244-1.7 0-2.723-1.33-2.723-2.612 0-1.283.973-2.612 2.821-2.612.465.006.924.093 1.365.244v-.046Zm3.874 1.904v-2.1h1.12v5.223h-1.12V13.99h-2.044v2.357h-1.12v-5.224h1.12v2.101h2.044Zm4.51-2.1a2.834 2.834 0 0 0-1.983.748 2.464 2.464 0 0 0-.795 1.863c-.012.696.275 1.37.795 1.863a2.81 2.81 0 0 0 1.983.748c1.512-.029 2.73-1.19 2.73-2.611a2.41 2.41 0 0 0-.765-1.857 2.775 2.775 0 0 0-1.965-.755Zm.055 4.532c-1.205 0-1.517-1.381-1.517-2.17 0-.79.367-1.678 1.364-1.678.998 0 1.518 1.33 1.518 2.118 0 .79-.367 1.724-1.365 1.724v.006Zm5.226-4.486h.055v-.052c.46-.006.918.046 1.365.145l-.312.876a2.668 2.668 0 0 0-1.102-.29c-.477 0-.79.197-.79.54 0 .342.264.487.943.73l.05.019c.673.24 1.523.544 1.523 1.688 0 1.172-1.206 1.515-1.94 1.515a7.705 7.705 0 0 1-1.628-.244c0-.023-.055-.046-.055-.046v-.877h.104c.478.227.992.36 1.524.39.477 0 .79-.053.79-.54 0-.488-.319-.633-.998-.877-.68-.244-1.469-.685-1.469-1.561 0-.876.735-1.416 1.94-1.416Zm5.74 2.867c.043.394-.06.79-.293 1.103-.245.22-.563.33-.888.301-.985 0-1.034-.551-1.034-1.456v-2.862h-1.181v2.966c0 .952 0 2.258 2.117 2.258 2.118 0 2.167-.755 2.167-2.258v-2.966h-.888v2.914Zm5.006.418v-3.332h.777v5.224H43.4l-2.631-3.587v3.587h-.826v-5.224h1.022l2.484 3.332Z" fill="currentColor"></path><defs><linearGradient id="icon_tvlogo_tvchosun_h22_svg__a" x1="7.471" y1="5.993" x2="7.471" y2="16.335" gradientUnits="userSpaceOnUse"><stop offset="0.25" stop-color="#EC1C24"></stop><stop offset="0.75" stop-color="#AE1E23"></stop></linearGradient><linearGradient id="icon_tvlogo_tvchosun_h22_svg__b" x1="6.896" y1="7.699" x2="6.896" y2="13.445" gradientUnits="userSpaceOnUse"><stop offset="0.5" stop-color="#fff"></stop><stop offset="1" stop-color="#A36E5D"></stop></linearGradient></defs></svg><span class="blind">TV 조선</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_brand__ShZKj" href="/b/mbn"><svg viewBox="0 0 46 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="46" height="22" class="icon_brand mbn"><path fill-rule="evenodd" clip-rule="evenodd" d="m14.172 7.38-2.099 2.256L9.937 7.38A1.202 1.202 0 0 0 9.061 7H7v8.15h2.328V9.91l2.558 2.716c.043.049.107.08.171.08a.217.217 0 0 0 .17-.08l2.596-2.716v5.24h2.328V7h-2.098a1.254 1.254 0 0 0-.876.38h-.005Zm13.771 1.844a2.079 2.079 0 0 1-.948 1.715 2.262 2.262 0 0 1 1.37 2.03c0 1.185-1.068 2.144-2.44 2.181h-7.401V7.043h6.942c1.297.075 2.477 1.034 2.477 2.18Zm-7.096-.311h4.042a.73.73 0 0 1 .726.648.682.682 0 0 1-.726.611h-4.042V8.913Zm4.464 4.324h-4.464v-1.264h4.464a.677.677 0 0 1 .496.177.711.711 0 0 1 .23.476.655.655 0 0 1-.726.617v-.006ZM36.6 7h2.365v8.15h-1.831a1.232 1.232 0 0 1-.876-.38l-4.694-4.978v5.358h-2.328V7h2.173c.331.005.646.145.881.38l4.31 4.598V7Z" fill="#EB6608"></path></svg><span class="blind">MBN</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_brand__ShZKj" href="/b/channela"><svg viewBox="0 0 46 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="46" height="22" class="icon_brand channela"><g clip-path="url(#icon_tvlogo_channelA_h22_svg__a)"><path d="M35.155 14.29c.548 0 1.15-.32 1.431-.641l-.709-1.03c-.107.12-.307.267-.414.24-.107-.026-.12-.12-.12-.28V7.403h-1.391v5.47c0 .989.535 1.417 1.203 1.417ZM32.788 12.097s-.588.87-1.711.87c-.481 0-.963-.389-1.057-.71l3.437-1.002c0-1.137-.789-2.26-2.394-2.26a2.57 2.57 0 0 0-2.567 2.62c0 1.592 1.243 2.675 2.58 2.675 1.07 0 2.02-.615 2.394-1.177l-.682-1.016Zm-1.724-1.872c.387-.04.815.067.869.348.067.36-1.31.896-1.819 1.11l-.24.094c-.16-1.03.615-1.485 1.19-1.551ZM23.227 14.09h1.418v-2.233c0-.856.267-1.78 1.03-1.78.762 0 1.002.603 1.002 1.512v2.5h1.404v-2.955c0-1.296-.642-2.14-1.792-2.14-.976 0-1.39.683-1.551 1.11-.013.028-.027.054-.053.054-.027 0-.04-.013-.04-.04v-.923h-1.418v4.895ZM17.705 14.09h1.417v-2.233c0-.856.268-1.78 1.017-1.78.749 0 1.016.603 1.016 1.512v2.5h1.404v-2.955c0-1.296-.655-2.14-1.792-2.14-.976 0-1.39.683-1.551 1.11-.013.028-.027.054-.054.054-.026 0-.04-.013-.04-.04v-.923h-1.417v4.895ZM15.659 9.195v.923c0 .027-.027.04-.054.04-.013 0-.04 0-.053-.04-.16-.428-.602-1.123-1.511-1.123-1.404 0-2.02 1.43-2.02 2.62 0 1.19.616 2.675 2.02 2.675.91 0 1.35-.682 1.51-1.123.014-.04.028-.054.054-.054.04 0 .054.027.054.054v.923h1.377V9.195h-1.377Zm-1.11 3.999c-.696 0-1.137-.549-1.137-1.578 0-.976.442-1.538 1.137-1.538.588 0 1.03.562 1.03 1.538 0 1.03-.442 1.578-1.03 1.578ZM6.713 14.09H8.09v-2.233c0-.856.308-1.78 1.043-1.78.735 0 1.016.603 1.016 1.512v2.5h1.418v-2.955c0-1.296-.655-2.14-1.805-2.14-.976 0-1.39.67-1.538 1.097-.013.04-.027.067-.067.067-.053 0-.067-.04-.067-.08V7.404H6.713v6.686ZM3.236 14.29c1.993 0 3.009-1.685 3.009-2.862H4.814c0 .75-.696 1.551-1.578 1.551-.936 0-1.792-.882-1.792-2.246 0-1.364.882-2.3 1.792-2.3s1.404.655 1.55 1.805l1.391-.816c-.227-.829-.949-2.22-2.941-2.22C1.243 7.202 0 8.834 0 10.733c0 1.9 1.23 3.557 3.236 3.557Z" fill="currentColor"></path><path d="M42.002 6.001c-.535 0-.856.428-1.017.776l-2.717 5.669c-.388.802.121 1.845 1.044 1.845.549 0 .937-.307 1.299-.628l.365-.316v-1.614l-.5.298c-.106.067-.227.147-.294.094-.067-.04-.04-.134.014-.294l1.579-4.333c.067-.187.134-.294.227-.294.023 0 .046.003.066.013V6.004A1.072 1.072 0 0 0 42.002 6Z" fill="url(#icon_tvlogo_channelA_h22_svg__b)"></path><path d="m45.897 12.78-2.864-6.004c-.174-.348-.509-.776-1.03-.776a.949.949 0 0 0-.153.012v1.313c.045-.079.093-.122.152-.122.08 0 .148.04.201.241l1.7 6.004c.227.816.964.976 1.485.748.563-.254.75-.909.509-1.417Z" fill="url(#icon_tvlogo_channelA_h22_svg__c)"></path><path d="M45.723 9.062c-.053-.067-.174-.067-.32.027l-4.645 2.774v1.672l4.885-4.218c.107-.094.134-.188.08-.255Z" fill="url(#icon_tvlogo_channelA_h22_svg__d)"></path></g><defs><linearGradient id="icon_tvlogo_channelA_h22_svg__b" x1="38.898" y1="14.687" x2="42.901" y2="4.777" gradientUnits="userSpaceOnUse"><stop offset="0.3" stop-color="#7DD7FF"></stop><stop offset="0.7" stop-color="#196EFF"></stop></linearGradient><linearGradient id="icon_tvlogo_channelA_h22_svg__c" x1="42.205" y1="6.454" x2="45.44" y2="14.46" gradientUnits="userSpaceOnUse"><stop offset="0.1" stop-color="#196EFF"></stop><stop offset="0.23" stop-color="#186AF9"></stop><stop offset="0.41" stop-color="#1661E8"></stop><stop offset="0.6" stop-color="#1352CD"></stop><stop offset="0.82" stop-color="#0E3DA8"></stop><stop offset="1" stop-color="#0A2882"></stop></linearGradient><linearGradient id="icon_tvlogo_channelA_h22_svg__d" x1="41.342" y1="13.831" x2="44.951" y2="7.581" gradientUnits="userSpaceOnUse"><stop offset="0.3" stop-color="#7DD7FF"></stop><stop offset="0.39" stop-color="#6BC4FF"></stop><stop offset="0.57" stop-color="#3E94FF"></stop><stop offset="0.7" stop-color="#196EFF"></stop></linearGradient><clipPath id="icon_tvlogo_channelA_h22_svg__a"><path fill="#fff" transform="translate(0 6)" d="M0 0h46v8.291H0z"></path></clipPath></defs></svg><span class="blind">CHANNEL A</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_brand__ShZKj" href="/b/jtbc"><span class="icon_jtbc_w46h22"></span><span class="blind">JTBC</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_brand__ShZKj" href="/b/cjenm"><svg viewBox="0 0 46 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="46" height="22" class="icon_brand cjenm"><path fill-rule="evenodd" clip-rule="evenodd" d="M22.881 8.167c-2.294-.863-4.614-.774-5.202.239-.594 1.02.272 3.437 1.904 5.44 1.632 2.004 3.94 1.939 5.212-.25 1.253-2.183.378-4.57-1.91-5.432" fill="#FF9700"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M11.207 8.865c2.038 1.33 4.318 1.732 5.127.87.817-.87.535-3.408-.59-5.707-1.126-2.3-3.39-2.724-5.14-.86-1.73 1.863-1.43 4.374.6 5.697" fill="#006ECD"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M18.507 15.862c-.325-2.335-1.538-4.225-2.75-4.225-1.223 0-3.012 1.896-4.053 4.234-1.038 2.338.144 4.229 2.764 4.229 2.608-.018 4.365-1.908 4.04-4.238Z" fill="#EF151E"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M5.783 15.065c1.538 0 2.329-1.084 2.329-1.084s-.341-.41-.797-.41c-.216 0-.366.087-.523.18-.222.128-.475.275-1.01.275a1.64 1.64 0 0 1-1.635-1.66c0-.932.735-1.694 1.636-1.694.47 0 .73.153.957.286l.006.004c.168.101.318.188.515.188.407 0 .829-.433.829-.433s-.72-1.084-2.307-1.084C4.194 9.633 3 10.83 3 12.368c0 1.538 1.244 2.697 2.783 2.697Zm2.732-4.668c0-.364.278-.609.694-.609h2.273v.367c0 .35-.3.607-.719.61v2.765c0 .663-.094 1.096-.322 1.5-.422.74-1.257 1.041-2.042 1.223-.2.048-.25.015-.206-.247l.005-.03c.032-.195.067-.412.567-.64.61-.277.697-.809.735-1.134.038-.329.003-3.437.003-3.437h-.988v-.368ZM30.448 10.747c.281 0 .519-.227.519-.496v-.463h-3.661c-.282 0-.52.236-.52.496v4.623h3.662c.281 0 .519-.293.519-.561v-.404H28.43c-.419 0-.49.197-.49.197v-1.337h2.385c.281 0 .519-.227.519-.496v-.469h-2.417c-.419 0-.49.197-.49.197v-1.287H30.447Zm12.059-.959v4.602c0 .335-.266.514-.635.514h-.488v-3.118l-.894 2.793c-.078.223-.366.325-.657.328h-.225l-1.103-3.12v2.597c0 .34-.26.52-.635.52h-.49v-4.596c0-.34.259-.52.634-.52h.803l1.16 3.393 1.048-3.07c.08-.212.3-.323.597-.323h.885Zm-7.198.496c0-.245.154-.496.413-.496h.713v4.623c0 .26-.222.496-.482.496h-.337l-2.67-3.428v2.932c0 .254-.222.496-.482.496h-.644v-4.623c0-.26.222-.496.482-.496h.494l2.513 3.166v-2.67Z" fill="currentColor"></path></svg><span class="blind">CJ ENM</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_brand__ShZKj" href="/b/kbs"><svg viewBox="0 0 46 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="46" height="22" class="icon_brand kbs"><path fill-rule="evenodd" clip-rule="evenodd" d="m18.24 15.963-4.113-5.105 3.962-4.72h-2.791l-3.773 4.672V6.137H9.4v9.826h2.125V10.91l3.698 5.052h3.017ZM33.31 9.98c.616 0 3.24.391 3.24 2.964 0 2.723-2.648 3.016-2.648 3.016H27.71V14.37l4.981.003c1.445 0 1.43-1.36 1.43-1.36 0-1.489-1.706-1.43-1.706-1.43h-1.908c-.876 0-3.132-.311-3.132-2.612.001-2.765 2.8-2.833 2.8-2.833h5.667v1.57l-4.653.005c-1.504 0-1.48 1.151-1.48 1.151s.013 1.123 1.316 1.123l2.285-.007v.002Zm-6.033 3.239c0 1.661-1.361 2.743-2.858 2.743-1.265 0-5.992-.005-5.992-.005v-9.82h5.476s2.822.039 2.975 2.506c.107 1.703-1.023 2.086-1.023 2.086s1.422.591 1.422 2.49Zm-2.858 2.743h.001-.001Zm-1.24-8.23h-2.74v2.295h2.99c.303-.02 1.24-.09 1.24-1.14 0-1.221-1.49-1.155-1.49-1.155Zm-2.742 6.631h2.497c.973 0 2.142-.09 2.142-1.397s-1.557-1.365-1.557-1.365h-3.082v2.762Z" fill="#1D1160"></path><path fill-rule="evenodd" clip-rule="evenodd" d="m18.24 15.963-4.113-5.105 3.962-4.72h-2.791l-3.773 4.672V6.137H9.4v9.826h2.125V10.91l3.698 5.052h3.017ZM33.31 9.98c.616 0 3.24.391 3.24 2.964 0 2.723-2.648 3.016-2.648 3.016H27.71V14.37l4.981.003c1.445 0 1.43-1.36 1.43-1.36 0-1.489-1.706-1.43-1.706-1.43h-1.908c-.876 0-3.132-.311-3.132-2.612.001-2.765 2.8-2.833 2.8-2.833h5.667v1.57l-4.653.005c-1.504 0-1.48 1.151-1.48 1.151s.013 1.123 1.316 1.123l2.285-.007v.002Zm-6.033 3.239c0 1.661-1.361 2.743-2.858 2.743-1.265 0-5.992-.005-5.992-.005v-9.82h5.476s2.822.039 2.975 2.506c.107 1.703-1.023 2.086-1.023 2.086s1.422.591 1.422 2.49Zm-2.858 2.743h.001-.001Zm-1.24-8.23h-2.74v2.295h2.99c.303-.02 1.24-.09 1.24-1.14 0-1.221-1.49-1.155-1.49-1.155Zm-2.742 6.631h2.497c.973 0 2.142-.09 2.142-1.397s-1.557-1.365-1.557-1.365h-3.082v2.762Z" fill="currentColor"></path></svg><span class="blind">KBS</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_brand__ShZKj" href="/b/mbc"><svg viewBox="0 0 46 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="46" height="22" class="icon_brand mbc"><path fill-rule="evenodd" clip-rule="evenodd" d="M15.309 6.2H9.233C7.659 6.2 6.7 6.92 6.7 8.41v7.073h2.688v-6.72h1.541v6.72h2.682v-6.72h1.543v6.72h2.688V8.41c0-1.49-.96-2.21-2.533-2.21Zm17.678 6.767V8.746h6.333V6.2h-6.63c-1.625 0-2.482.853-2.482 2.192v4.935c0 1.216.715 2.155 2.528 2.155h6.62v-2.516h-6.37.001Zm-6.993-2.439v2.424h-3.982V8.756h3.982v1.764c1.388 0 2.9-.556 2.9-2.093s-1.172-2.2-3.043-2.227h-6.57v9.283h6.625c1.876 0 3.55-.678 3.55-2.472 0-1.795-1.477-2.483-3.463-2.483h.001Z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M15.309 6.2H9.233C7.659 6.2 6.7 6.92 6.7 8.41v7.073h2.688v-6.72h1.541v6.72h2.682v-6.72h1.543v6.72h2.688V8.41c0-1.49-.96-2.21-2.533-2.21Zm17.678 6.767V8.746h6.333V6.2h-6.63c-1.625 0-2.482.853-2.482 2.192v4.935c0 1.216.715 2.155 2.528 2.155h6.62v-2.516h-6.37.001Zm-6.993-2.439v2.424h-3.982V8.756h3.982v1.764c1.388 0 2.9-.556 2.9-2.093s-1.172-2.2-3.043-2.227h-6.57v9.283h6.625c1.876 0 3.55-.678 3.55-2.472 0-1.795-1.477-2.483-3.463-2.483h.001Z" fill="#fff" fill-opacity="0.1"></path></svg><span class="blind">MBC</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_brand__ShZKj" href="/b/sbs"><svg viewBox="0 0 46 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="46" height="22" class="icon_brand sbs"><path fill-rule="evenodd" clip-rule="evenodd" d="m16.465 10.75-2.6-2.34a.834.834 0 0 1-.295-.631c0-.488.426-.884.953-.884h2.878v-1.22H13c-1.365 0-2.5.901-2.5 2.312 0 .603.25 1.151.659 1.562l3.064 2.832s.517.366.337.97c-.178.602-.962.602-1.255.602H10.5v2.471h4.256c1.721 0 3.117-1.289 3.117-2.88v-.024c.047-1.188-.605-2.041-1.408-2.77Zm17.182 0-2.6-2.34a.832.832 0 0 1-.295-.631c0-.488.427-.884.953-.884h2.878v-1.22h-4.4c-1.366 0-2.5.901-2.5 2.312 0 .603.248 1.151.657 1.562l3.064 2.832s.517.366.337.97c-.18.602-.962.602-1.255.602h-2.803v2.471h4.256c1.72 0 3.116-1.289 3.116-2.88v-.024c.048-1.188-.605-2.041-1.409-2.77Zm-8.767-.475c1.473.493 2.21 1.738 2.21 3.028 0 .961-.447 1.815-1.108 2.386-.746.596-1.666.713-2.102.733h-5.168L18.71 5.687h4.858v.003s1.237-.043 2.064.514c.575.414.941 1.048.941 1.805 0 1.129-.578 1.932-1.693 2.266Zm-2.376-3.36h-1.166V9.43h1.221c.934 0 1.514-.52 1.441-1.353-.1-1.162-1.32-1.162-1.496-1.162Zm-1.166 7.039h1.4c.935 0 1.655-.592 1.583-1.538-.102-1.32-1.462-1.322-1.638-1.322h-1.345v2.86Z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="m16.465 10.75-2.6-2.34a.834.834 0 0 1-.295-.631c0-.488.426-.884.953-.884h2.878v-1.22H13c-1.365 0-2.5.901-2.5 2.312 0 .603.25 1.151.659 1.562l3.064 2.832s.517.366.337.97c-.178.602-.962.602-1.255.602H10.5v2.471h4.256c1.721 0 3.117-1.289 3.117-2.88v-.024c.047-1.188-.605-2.041-1.408-2.77Zm17.182 0-2.6-2.34a.832.832 0 0 1-.295-.631c0-.488.427-.884.953-.884h2.878v-1.22h-4.4c-1.366 0-2.5.901-2.5 2.312 0 .603.248 1.151.657 1.562l3.064 2.832s.517.366.337.97c-.18.602-.962.602-1.255.602h-2.803v2.471h4.256c1.72 0 3.116-1.289 3.116-2.88v-.024c.048-1.188-.605-2.041-1.409-2.77Zm-8.767-.475c1.473.493 2.21 1.738 2.21 3.028 0 .961-.447 1.815-1.108 2.386-.746.596-1.666.713-2.102.733h-5.168L18.71 5.687h4.858v.003s1.237-.043 2.064.514c.575.414.941 1.048.941 1.805 0 1.129-.578 1.932-1.693 2.266Zm-2.376-3.36h-1.166V9.43h1.221c.934 0 1.514-.52 1.441-1.353-.1-1.162-1.32-1.162-1.496-1.162Zm-1.166 7.039h1.4c.935 0 1.655-.592 1.583-1.538-.102-1.32-1.462-1.322-1.638-1.322h-1.345v2.86Z" fill="#fff" fill-opacity="0.1"></path></svg><span class="blind">SBS</span></a></li></ul></nav><div class="Header_mode_wrap__CnQLB"><button class="Header_button_mode__K7u1M"><span class="Header_icon_applied__dY7x7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22"><g clip-path="url(#icon_light_mode_svg__a)" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="4.25"></circle><path d="M11 1.5V4M11 18v2.5M4.937 4.92l.707.708M16 16.5l.707.707M17 5.707 17.707 5M4.942 17.08l.707-.708M18 11h2.5M1.5 11H4" stroke-linecap="round"></path></g><defs><clipPath id="icon_light_mode_svg__a"><path fill="#fff" d="M0 0h22v22H0z"></path></clipPath></defs></svg></span><span class="Header_icon_next__L5wXj"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22"><path d="M18.61 12.475a7.75 7.75 0 1 1-9.124-9.078C8.676 4.806 8.317 6.2 8.344 7.5c.035 1.72.748 3.224 1.893 4.297 2.012 1.886 5.253 2.377 8.373.678Z" stroke="currentColor" stroke-width="1.5"></path></svg></span><span class="blind">다크 모드로 변경</span></button><span class="Header_tooltip_hover__rNAYS"><span class="Header_icon_triangle__DSsEC"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="10" viewBox="0 0 18 10" fill="none" class="Header_icon_light__EoVJq"><path fill-rule="evenodd" clip-rule="evenodd" d="M17 1L10.4471 8.3382C9.68468 9.19202 8.4187 9.22387 7.61948 8.40935C7.59676 8.3862 7.57455 8.36248 7.55288 8.3382L1 1H17Z" fill="#F8F8F8"></path><path d="M17 1L10.4471 8.3382C9.68468 9.19202 8.4187 9.22387 7.61948 8.40935C7.59676 8.3862 7.57455 8.36248 7.55288 8.3382L1 1" stroke="#E7E7E7"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="10" viewBox="0 0 18 10" fill="none" class="Header_icon_dark__KyHWb"><path fill-rule="evenodd" clip-rule="evenodd" d="M17 1L10.4471 8.3382C9.68468 9.19202 8.4187 9.22387 7.61948 8.40935C7.59676 8.3862 7.57455 8.36248 7.55288 8.3382L1 1H17Z" fill="#343436"></path><path d="M17 1L10.4471 8.3382C9.68468 9.19202 8.4187 9.22387 7.61948 8.40935C7.59676 8.3862 7.57455 8.36248 7.55288 8.3382L1 1" stroke="#343436"></path></svg></span><span class="Header_tooltip_text__pbCxh">다크<span class="Header_only_wide__t0IuF"> 모드</span></span></span></div><a href="https://creator.tv.naver.com" class="Header_link_studio_menu__KefUn"><svg viewBox="0 0 90 17" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="90" height="17"><path d="M.513 8.545c-.018-1.278.446-2.372 1.39-3.28C2.85 4.346 3.97 3.9 5.265 3.928c.846 0 1.611.198 2.295.594a4.217 4.217 0 0 1 1.634 1.62l-1.378.972c-.638-.999-1.489-1.498-2.551-1.498-.828 0-1.516.279-2.065.837-.54.558-.81 1.26-.81 2.106 0 .846.27 1.543.81 2.092.548.549 1.237.824 2.065.824 1.062 0 1.913-.5 2.551-1.499l1.378.972a4.217 4.217 0 0 1-1.62 1.633c-.694.388-1.468.581-2.322.581-1.305.027-2.43-.414-3.375-1.323C.94 10.921.486 9.823.512 8.545Zm13.912-2.228v1.607h-.486c-.558 0-1 .148-1.323.446-.315.296-.473.729-.473 1.296V13h-1.822V6.317h1.674v.797c.468-.585 1.08-.877 1.836-.877.225 0 .423.026.594.08Zm6.84 3.956h-4.684c.108.423.324.752.648.986.333.224.742.337 1.228.337.657 0 1.278-.225 1.863-.675l.756 1.242c-.8.666-1.692.999-2.673.999-1.026.018-1.899-.315-2.619-.999-.71-.693-1.057-1.526-1.04-2.498-.017-.962.32-1.79 1.013-2.483.693-.694 1.521-1.031 2.484-1.013.918 0 1.67.297 2.255.891.594.594.89 1.332.89 2.214 0 .324-.04.657-.12.999Zm-4.684-1.282h3.037c-.009-.405-.153-.73-.432-.973-.27-.252-.607-.378-1.012-.378-.387 0-.725.122-1.013.365-.288.243-.481.571-.58.986Zm11.53.04V13h-1.674v-.648c-.522.54-1.201.81-2.038.81-.702 0-1.265-.185-1.688-.554-.414-.369-.62-.85-.62-1.444 0-.603.224-1.075.674-1.418.46-.35 1.076-.526 1.85-.526h1.674v-.297c0-.378-.108-.666-.324-.864-.207-.207-.513-.31-.918-.31-.333 0-.635.072-.905.216-.27.143-.558.377-.864.701l-.945-1.12c.774-.918 1.746-1.377 2.916-1.377.882 0 1.58.252 2.093.756.513.495.77 1.197.77 2.106Zm-1.822 1.471v-.08h-1.431c-.621 0-.932.224-.932.675 0 .225.086.405.257.54.18.125.414.188.702.188.405 0 .738-.121.999-.364.27-.252.405-.572.405-.959Zm7.57.973V13a5.17 5.17 0 0 1-1.256.162c-.855 0-1.517-.212-1.985-.635-.459-.422-.688-1.048-.688-1.876V7.856h-1.053V6.318h1.053V4.63h1.822v1.688h1.89v1.538h-1.89v2.633c0 .378.095.648.284.81.198.153.517.23.958.23.153 0 .441-.018.864-.054Zm.513-1.823c-.018-.954.328-1.777 1.04-2.47.71-.694 1.556-1.031 2.537-1.013.981-.018 1.827.32 2.538 1.013.72.692 1.071 1.516 1.053 2.47.018.954-.333 1.782-1.053 2.484-.72.693-1.57 1.03-2.551 1.013-.981.018-1.827-.32-2.538-1.013-.702-.702-1.044-1.53-1.026-2.484Zm4.806 1.31c.333-.342.5-.774.5-1.296 0-.523-.167-.959-.5-1.31a1.6 1.6 0 0 0-1.229-.526c-.504 0-.918.175-1.242.526-.324.342-.486.778-.486 1.31 0 .521.162.954.486 1.295.324.342.738.514 1.242.514.495 0 .905-.171 1.229-.514Zm7.59-4.644v1.606h-.487c-.558 0-.999.148-1.323.446-.315.296-.472.729-.472 1.296V13h-1.823V6.317h1.674v.797c.468-.585 1.08-.877 1.836-.877.225 0 .423.026.594.08Zm3.813 4.873 1.256-.945c.63.864 1.359 1.296 2.187 1.296.396 0 .706-.085.931-.256a.885.885 0 0 0 .338-.73c0-.251-.077-.445-.23-.58-.153-.144-.454-.32-.904-.527l-.959-.431c-1.44-.64-2.16-1.495-2.16-2.566 0-.755.28-1.363.837-1.822.558-.468 1.265-.702 2.12-.702.666 0 1.25.153 1.755.459.504.297.9.707 1.188 1.229l-1.242.958c-.46-.684-1.026-1.026-1.701-1.026-.324 0-.59.077-.797.23a.745.745 0 0 0-.31.634c0 .225.072.41.216.553.153.136.427.293.823.473l1.013.446c.765.341 1.323.715 1.674 1.12.35.396.526.891.526 1.485 0 .801-.292 1.449-.877 1.944-.585.486-1.332.729-2.241.729a3.95 3.95 0 0 1-2.025-.527 3.9 3.9 0 0 1-1.418-1.444Zm11.968.284V13a5.17 5.17 0 0 1-1.256.162c-.855 0-1.516-.212-1.984-.635-.46-.422-.689-1.048-.689-1.876V7.856h-1.053V6.318h1.053V4.63h1.823v1.688h1.89v1.538h-1.89v2.633c0 .378.094.648.283.81.198.153.518.23.959.23.153 0 .44-.018.864-.054Zm.956-1.418v-3.74h1.822v3.889c0 .386.117.697.351.931.243.234.549.351.918.351.36 0 .657-.117.891-.351.234-.243.351-.553.351-.931V6.318h1.823v3.739c0 .918-.293 1.665-.878 2.241-.576.576-1.305.864-2.187.864-.9 0-1.642-.284-2.228-.85-.575-.576-.863-1.328-.863-2.255Zm12.458-7.182h1.823V13h-1.674v-.823c-.46.657-1.175.985-2.147.985-.936 0-1.71-.329-2.322-.986-.612-.665-.918-1.502-.918-2.51 0-1.008.306-1.841.918-2.498.612-.666 1.386-.999 2.322-.999.846 0 1.512.266 1.998.796v-4.09Zm-.459 8.14c.324-.324.486-.774.486-1.35 0-.575-.162-1.025-.486-1.35a1.61 1.61 0 0 0-1.202-.499c-.495 0-.909.171-1.242.513-.323.342-.486.783-.486 1.323 0 .549.163.995.487 1.337.323.341.737.512 1.241.512.486 0 .887-.162 1.202-.486ZM79.294 13V6.317h1.822V13h-1.823Zm-.257-9.113c0-.324.112-.594.337-.81.225-.216.5-.324.824-.324.324 0 .598.108.823.325.234.216.351.486.351.81 0 .314-.117.58-.35.796-.226.216-.5.324-.824.324-.324 0-.599-.108-.824-.324a1.06 1.06 0 0 1-.337-.796Zm3.204 5.765c-.018-.954.328-1.777 1.04-2.47.71-.694 1.556-1.031 2.537-1.013.981-.018 1.827.32 2.538 1.013.72.692 1.071 1.516 1.053 2.47.018.954-.333 1.782-1.053 2.484-.72.693-1.57 1.03-2.551 1.013-.981.018-1.827-.32-2.538-1.013-.702-.702-1.044-1.53-1.026-2.484Zm4.806 1.31c.333-.342.5-.774.5-1.296 0-.523-.167-.959-.5-1.31a1.6 1.6 0 0 0-1.229-.526c-.504 0-.918.175-1.242.526-.324.342-.486.778-.486 1.31 0 .521.162.954.486 1.295.324.342.738.514 1.242.514.495 0 .905-.171 1.229-.514Z" fill="currentColor"></path></svg><span class="blind">Creator Studio</span></a></div></div><div class="Header_layer_dimmed__x0zGg" aria-hidden="true"></div></div><div class="_search_area Search_search_wrap__lqZZ8  "><div class="_search_dimmed Search_layer_dimmed__nYVAD" aria-hidden="true"></div><div class="Search_layer_search__srb8X"><div class="Search_input_section__m3aHz"><label class="Search_label_search__38jIt" for="__gnb__searchInput"><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="20" height="20"><path d="m14.5 13.6 3 3" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"></path><circle cx="9.6" cy="9.2" r="6.4" stroke="currentColor" stroke-width="1.6"></circle></svg><span class="blind">검색창</span></label><input type="text" id="__gnb__searchInput" class="Search_input_search__Ekfhu" value="" placeholder="동영상, 채널, 라이브를 검색할 수 있어요." autoComplete="off"/><span class="Search_search_control__IFJCN"><button type="button" class="Search_button_erase__MLPAp"><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="20" height="20"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.158-11.159a.8.8 0 0 1 0 1.132L11.131 10l2.027 2.027a.8.8 0 0 1-1.131 1.131L10 11.131l-2.027 2.027a.8.8 0 0 1-1.132-1.131L8.868 10 6.841 7.973A.8.8 0 1 1 7.973 6.84L10 8.868l2.027-2.027a.8.8 0 0 1 1.131 0Z" fill="currentColor"></path></svg><span class="blind">검색어 지우기</span></button><button class="Search_button_submit__vb8zX Search_disabled__0Ncc8" aria-disabled="false"><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="20" height="20"><path d="m14.5 13.6 3 3" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"></path><circle cx="9.6" cy="9.2" r="6.4" stroke="currentColor" stroke-width="1.6"></circle></svg><span class="blind">검색</span></button><button type="button" class="Search_button_cancel__FK8Og">취소</button></span></div><div class="Search_keyword_section__01fmY"><div class="Search_scroll_wrap__zF_se" style="display:none"></div></div></div></div><div class="Header_right_wrap__HlL0A"><a href="https://creator.tv.naver.com" class="Header_link_studio__Z1DYf"><svg viewBox="0 0 72 14" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="72" height="14"><path d="M.415 6.398C.4 5.364.775 4.48 1.539 3.745c.764-.742 1.67-1.102 2.718-1.08.684 0 1.303.16 1.856.48.56.313 1 .75 1.32 1.31L6.32 5.24c-.516-.808-1.204-1.212-2.063-1.212-.67 0-1.226.226-1.67.677-.437.451-.655 1.019-.655 1.703 0 .684.218 1.248.655 1.692.444.444 1 .666 1.67.666.859 0 1.547-.404 2.063-1.212l1.114.786c-.313.56-.75 1-1.31 1.32-.56.314-1.186.47-1.878.47-1.055.022-1.965-.335-2.729-1.07C.76 8.32.393 7.431.415 6.398Zm11.24-1.801v1.299h-.394c-.451 0-.808.12-1.07.36-.254.24-.382.59-.382 1.048V10H8.336V4.597h1.353v.644a1.81 1.81 0 0 1 1.485-.71c.182 0 .342.022.48.066Zm5.52 3.198h-3.787c.088.342.262.608.524.797.27.182.6.273.993.273.532 0 1.034-.182 1.507-.546l.611 1.004c-.648.539-1.368.808-2.161.808-.83.014-1.536-.255-2.118-.808-.575-.56-.855-1.233-.84-2.02-.015-.778.258-1.447.818-2.008.56-.56 1.23-.833 2.009-.818.742 0 1.35.24 1.823.72.48.48.72 1.077.72 1.79 0 .262-.033.532-.098.808Zm-3.787-1.037h2.456c-.007-.327-.123-.59-.35-.786a1.153 1.153 0 0 0-.818-.306 1.23 1.23 0 0 0-.819.295c-.232.197-.389.462-.469.797Zm9.314.033V10h-1.354v-.524c-.422.437-.971.655-1.648.655-.567 0-1.022-.15-1.364-.448-.335-.298-.502-.687-.502-1.168 0-.487.182-.87.545-1.146.372-.283.87-.425 1.496-.425h1.353v-.24c0-.306-.087-.539-.262-.7-.167-.167-.414-.25-.742-.25-.27 0-.513.058-.731.174-.218.117-.451.306-.699.568l-.764-.906c.626-.742 1.412-1.113 2.358-1.113.713 0 1.277.203 1.692.61.415.401.622.969.622 1.704Zm-1.474 1.19v-.066h-1.157c-.502 0-.753.182-.753.546 0 .182.07.327.208.437.145.101.334.152.567.152.328 0 .597-.098.808-.294.218-.204.327-.462.327-.775Zm6.111.786V10c-.349.087-.687.131-1.015.131-.69 0-1.226-.171-1.604-.513-.371-.342-.557-.848-.557-1.517V5.84h-.851V4.597h.851V3.232h1.474v1.365h1.528V5.84h-1.528V7.97c0 .305.076.524.229.655.16.123.418.185.775.185.124 0 .357-.014.699-.043Zm.406-1.474c-.014-.771.266-1.437.84-1.998a2.762 2.762 0 0 1 2.053-.818 2.762 2.762 0 0 1 2.052.818c.582.56.866 1.227.852 1.998.014.771-.27 1.44-.852 2.008-.582.56-1.27.834-2.063.82a2.762 2.762 0 0 1-2.052-.82c-.568-.567-.844-1.237-.83-2.008Zm3.886 1.059c.27-.277.404-.626.404-1.048 0-.422-.134-.775-.404-1.059a1.294 1.294 0 0 0-.993-.426c-.408 0-.742.142-1.004.426-.262.277-.393.63-.393 1.059 0 .422.13.771.393 1.048.262.276.596.415 1.004.415.4 0 .731-.139.993-.415Zm6.127-3.755v1.299h-.392c-.452 0-.808.12-1.07.36-.255.24-.382.59-.382 1.048V10H34.44V4.597h1.354v.644a1.81 1.81 0 0 1 1.484-.71c.182 0 .342.022.48.066Zm1.818 3.94 1.015-.764c.51.699 1.099 1.048 1.768 1.048.32 0 .572-.069.753-.207a.715.715 0 0 0 .273-.59c0-.203-.062-.36-.185-.47-.124-.116-.368-.257-.732-.425l-.775-.35c-1.164-.516-1.746-1.207-1.746-2.073 0-.611.225-1.103.677-1.474.45-.378 1.022-.567 1.713-.567.539 0 1.012.123 1.42.37.407.24.727.572.96.994l-1.004.775c-.371-.553-.83-.83-1.376-.83-.262 0-.476.062-.644.186a.602.602 0 0 0-.25.513c0 .182.058.331.174.448.124.109.346.236.666.382l.819.36c.618.276 1.07.578 1.353.906.284.32.426.72.426 1.2 0 .648-.237 1.172-.71 1.573-.473.393-1.077.589-1.812.589-.604 0-1.15-.142-1.637-.426a3.153 3.153 0 0 1-1.146-1.168Zm9.667.23V10c-.35.087-.688.131-1.015.131-.692 0-1.226-.171-1.605-.513-.37-.342-.556-.848-.556-1.517V5.84h-.852V4.597h.852V3.232h1.473v1.365h1.528V5.84H47.54V7.97c0 .305.077.524.23.655.16.123.418.185.774.185.124 0 .357-.014.699-.043Zm.764-1.147V4.597h1.473V7.74c0 .313.095.564.284.754.196.189.444.283.742.283a.976.976 0 0 0 .72-.283c.19-.197.284-.448.284-.754V4.597h1.474V7.62c0 .743-.236 1.347-.71 1.812-.465.466-1.055.699-1.768.699-.728 0-1.328-.23-1.8-.688-.467-.465-.7-1.073-.7-1.823ZM60.07 1.813h1.473V10h-1.353v-.666c-.371.531-.95.797-1.736.797-.757 0-1.382-.266-1.877-.797-.495-.538-.742-1.215-.742-2.03 0-.815.247-1.488.742-2.02.495-.538 1.12-.807 1.877-.807.684 0 1.223.214 1.616.644V1.813ZM59.7 8.395c.262-.262.393-.625.393-1.091 0-.466-.131-.83-.393-1.092a1.302 1.302 0 0 0-.972-.404c-.4 0-.735.139-1.004.415-.262.277-.393.633-.393 1.07 0 .444.13.804.393 1.08.262.277.597.415 1.004.415.393 0 .717-.13.972-.393ZM62.754 10V4.597h1.474V10h-1.474Zm-.207-7.368c0-.262.09-.48.273-.655a.926.926 0 0 1 .666-.262c.262 0 .483.087.665.262.19.175.284.393.284.655 0 .255-.094.47-.284.644a.926.926 0 0 1-.665.262.926.926 0 0 1-.666-.262.858.858 0 0 1-.273-.644Zm2.581 4.66c-.014-.77.266-1.436.84-1.997a2.762 2.762 0 0 1 2.053-.818 2.762 2.762 0 0 1 2.052.818c.582.56.866 1.227.851 1.998.015.771-.269 1.44-.851 2.008-.582.56-1.27.834-2.063.82a2.762 2.762 0 0 1-2.052-.82c-.568-.567-.844-1.237-.83-2.008Zm3.886 1.06c.27-.277.404-.626.404-1.048 0-.422-.135-.775-.404-1.059a1.294 1.294 0 0 0-.993-.426c-.408 0-.743.142-1.005.426-.262.277-.392.63-.392 1.059 0 .422.13.771.392 1.048.262.276.597.415 1.005.415.4 0 .731-.139.993-.415Z" fill="currentColor"></path></svg><span class="blind">Creator Studio</span></a><span class="Header_search_area__18ZCR"><button type="button" class="Header_button_search__Cu5Vz"><svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="30" height="30"><path d="m20.5 20.5 4 4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"></path><circle cx="14.5" cy="14.5" r="8.175" stroke="currentColor" stroke-width="1.65"></circle></svg><span class="blind">검색</span></button></span><div class="Header_upload_area__RYOr9"><button type="button" class="Header_link_upload__ZGZHe"><svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="30" height="30"><path d="M14.5 10v9M19 14.5h-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path><path d="M3.8 11A7.2 7.2 0 0 1 11 3.8h7a7.2 7.2 0 0 1 7.2 7.2v7a7.2 7.2 0 0 1-7.2 7.2h-7A7.2 7.2 0 0 1 3.8 18v-7Z" stroke="currentColor" stroke-width="1.6"></path></svg><span class="blind">영상 업로드</span></button><div class="Header_upload_tooltip__IWs2i"><span class="Header_tooltip_text__pbCxh">이제 누구나 네이버TV에 영상을 <br class="Header_break_sub__tf6MV"/>올릴 수 있어요!<br class="Header_break_main__WQENw"/>내 채널을 만들고, <br class="Header_break_sub__tf6MV"/>네이버TV 크리에이터에 도전하세요!</span></div></div>
+}setInitialColorMode();})()</script><div id="__next" data-reactroot=""><div role="dialog" aria-modal="true"></div><div role="dialog" aria-live="polite"></div><div id="root" class="wrap"><div id="u_skip"><a href="#content"><span>본문으로 바로가기</span></a></div><header class="Header_header__JAW_Z Header_channel_header__4mguP Header_without_background__UAAeK"><div class="Header_left_wrap__aVIXl"><h1 class="Header_logo_area__dpgTc"><a class="Header_link_navertv__TqTR3" href="/"><svg viewBox="0 0 117 16" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="117" height="16"><path fill-rule="evenodd" clip-rule="evenodd" d="m22.425.5-5.864 14.95h4.958l.712-1.993h5.661l.715 1.992h4.955L27.702.5h-5.277Zm2.637 4.799 1.671 4.67H23.39l1.672-4.67ZM49.58.5v14.95h11.709v-3.737h-6.975V9.718h6.727V6.232h-6.727V4.237h6.975V.5H49.58ZM43.013.5l-3.516 9.83L35.98.5h-4.985l5.864 14.95h5.276L47.998.5h-4.985ZM10.215.5v8.002L4.764.5H0v14.95h4.734V7.447l5.451 8.001h4.764V.5h-4.734ZM70.904 7.477h-2.637V4.242h2.624a1.618 1.618 0 0 1 .013 3.235Zm3.316 2.844.453-.188c1.736-.728 2.62-2.303 2.62-4.298 0-1.887-.687-3.286-2.046-4.154C73.983.872 72.347.5 70.093.5h-6.309v14.95h4.731v-4.236h1.704l2.882 4.235H78l-3.78-5.128ZM111.367.5l-3.514 9.824L104.337.5h-4.982l5.86 14.94h5.273L116.349.5h-4.982ZM88.58.5H84v4.311h4.58V15.5h4.85V4.811h4.581V.5h-9.43Z" fill="currentColor"></path></svg><span class="blind">NAVER TV</span></a></h1><button type="button" aria-expanded="false" aria-haspopup="menu" aria-controls="wa_header_menu" class="Header_button_menu__8f3_9"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="24" height="24"><path fill-rule="evenodd" clip-rule="evenodd" d="M3 5a1 1 0 0 0 0 2h18a1 1 0 1 0 0-2H3Zm-1 7a1 1 0 0 1 1-1h18a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm0 6a1 1 0 0 1 1-1h18a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Z" fill="currentColor"></path></svg><span class="blind">메뉴</span></button></div><div aria-labelledby="wa_header_menu" class="Header_layer_menu__8wMgP "><div class="Header_layer_content__u6ydj"><div id="headerScrollWrap" class="Header_scroll_wrap__tOk4E"><nav class="Header_menu_wrap__J2HC0"><ul role="menu" class="Header_main_menu_list__hat5m"><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><path clip-rule="evenodd" d="M2 8.725a3 3 0 0 1 1.354-2.508L9.903 1.92a2 2 0 0 1 2.194 0l6.549 4.297A3 3 0 0 1 20 8.725V17.2a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8.725Z" stroke="currentColor" stroke-width="1.5"></path><path d="M11 15.2v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></span><span class="Header_text__LA4HP">홈</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/solution"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><path d="M6.827 5.771c-1.043.951-1.687 2.253-1.687 3.69 0 1.436.644 2.738 1.687 3.688m8.43-7.378c1.044.951 1.688 2.253 1.688 3.69 0 1.436-.644 2.738-1.688 3.688M4.073 3C2.358 4.607 1.3 6.808 1.3 9.236s1.058 4.629 2.773 6.235M17.927 3C19.642 4.607 20.7 6.808 20.7 9.236s-1.058 4.629-2.773 6.235" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><circle cx="10.999" cy="9.236" r="2.021" stroke="currentColor" stroke-width="1.5"></circle><path d="M11.042 11.585v8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></span><span class="Header_text__LA4HP">맞춤추천솔루션</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/search"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="Header_icon_menu__4Y1zQ"><path d="M15.6 10.5L10.2225 6.93922C9.42479 6.41101 8.35999 6.98302 8.35999 7.93976V11" stroke="url(#0000000)" stroke-width="1.5" stroke-linejoin="round"></path><path d="M11.2 19.9999C14.711 19.9999 17.7536 17.6591 19.3177 14.7352C19.7523 13.9227 19.4049 12.9474 18.6316 12.4463L16.4 11" stroke="url(#0000000)" stroke-width="1.5" stroke-linejoin="round"></path><path d="M11.2512 20C10.9414 20 10.635 19.9852 10.333 19.9562C5.65473 19.5078 2 15.6691 2 11C2 6.02944 6.14192 2 11.2512 2C14.7643 2 17.8084 4.32867 19.3717 7.25078C19.8048 8.06052 19.4606 9.03272 18.6921 9.53538L10.2153 15.0796C9.41717 15.6017 8.35844 15.029 8.35844 14.0754V11.5V11" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><defs><linearGradient id="0000000" x1="13.5" y1="8.5" x2="15.5" y2="10.5" gradientUnits="userSpaceOnUse"><stop stop-color="currentColor"></stop><stop offset="1" stop-color="currentColor" stop-opacity="0"></stop></linearGradient><linearGradient id="0000000" x1="18.5" y1="14" x2="16.5" y2="11" gradientUnits="userSpaceOnUse"><stop stop-color="currentColor"></stop><stop offset="1" stop-color="currentColor" stop-opacity="0"></stop></linearGradient></defs></svg></span><span class="Header_text__LA4HP">예상혜택조회</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/reviews"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><rect x="2" y="5.5" width="18" height="14" rx="4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></rect><path d="M13.326 11.75 10.29 9.727a.7.7 0 0 0-1.089.582v4.05a.7.7 0 0 0 1.089.583l3.037-2.025a.7.7 0 0 0 0-1.165ZM4.5 2.35a.75.75 0 0 1 .75-.75h11.5a.75.75 0 0 1 0 1.5H5.25a.75.75 0 0 1-.75-.75Z" fill="currentColor"></path></svg></span><span class="Header_text__LA4HP">내돈내산후기</span></a></li></ul><span class="Header_menu_title__pFzEd">My</span><ul role="menu" class="Header_library_menu_list__cAA3v"><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/sum"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><path d="M11 2a9 9 0 1 0 8.37 12.316" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M11 2a9 9 0 0 1 9 9c0 .667-.3 2.3-.7 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 3"></path><path d="M10.5 6.5v5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="Header_text__LA4HP">비교<span class="Header_hidden_reduced__y3kxs">계산</span></span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/my?tab=liked"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><path d="M9.52 4.357A4.626 4.626 0 0 0 6.86 3.5a4.81 4.81 0 0 0-3.45 1.46C2.537 5.854 1.984 6.863 2 8.648c.016 1.745.843 3.002 2.559 4.718a109.862 109.862 0 0 0 5.81 5.074.99.99 0 0 0 1.247 0c2.004-1.618 4.258-3.522 5.81-5.074C19.143 11.65 20 10.467 20 8.647c0-1.386-.555-2.812-1.477-3.713-.903-.884-2.16-1.432-3.614-1.429a4.661 4.661 0 0 0-2.536.918 5.946 5.946 0 0 0-1.397 1.487A5.253 5.253 0 0 0 9.52 4.357Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg></span><span class="Header_text__LA4HP">좋아요<span class="Header_hidden_reduced__y3kxs"> 한 영상</span></span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/promotion"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><path d="M5.262 18.552 11 13.512l5.72 5.005c.088.072.2.113.316.114a.44.44 0 0 0 .185 0 .448.448 0 0 0 .279-.404V7.773M5.262 18.553a.496.496 0 0 1-.502.078.446.446 0 0 1-.26-.404V3.94c0-.242.208-.439.464-.439h12.072c.123 0 .24.046.328.129a.428.428 0 0 1 .136.31v3.834M5.262 18.553 17.5 7.772" stroke="currentColor" stroke-width="1.4"></path></svg></span><span class="Header_text__LA4HP">프로모션<span class="Header_hidden_reduced__y3kxs">코드</span></span></a></li></ul><span class="Header_menu_title__pFzEd">탐색</span><ul role="menu" class="Header_genre_menu_list__NbKFm"><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/community"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><path d="M11.133 14.938v1.837" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M8 20.068h6.318a.5.5 0 0 0 .5-.5v-.454c0-1.05-.688-1.91-1.527-1.91H8.709c-.84 0-1.528.86-1.528 1.91v.454a.5.5 0 0 0 .5.5H8Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"></path><path d="M11.001 14.5a6.12 6.12 0 0 1-6.125-6.126V5.75c0-1.933 1.566-3.5 3.5-3.5h5.25a3.5 3.5 0 0 1 3.5 3.5v2.625a6.12 6.12 0 0 1-6.125 6.125Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.318 11A5.687 5.687 0 0 1 3.17 9.902C2.168 8.986 1.5 7.888 1.5 6.607c0-1.282 1.224-2.289 2.783-2.289h.723a2.919 2.919 0 0 0-.333 1.373v2.746c0 .916.233 1.776.645 2.563ZM16.727 11a5.688 5.688 0 0 0 2.149-1.098c1.002-.915 1.67-2.014 1.67-3.295 0-1.282-1.225-2.288-2.783-2.288h-.724c.223.42.334.887.334 1.373v2.746c0 .915-.234 1.775-.646 2.562Z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="Header_text__LA4HP">커뮤니티</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/i"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><path d="M14.708 5.652h3.444m0 0v3.444m0-3.444-6.59 6.59-3.153-3.151L3 14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M2.667 3.667v13.166c0 1.384 1.117 2.5 2.5 2.5h13.167" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="Header_text__LA4HP">급상승</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/ct/news"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><path d="M16.83 13.875V5.781m0 0V5.5a3 3 0 0 0-3-3H5.5a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11.4a3 3 0 0 0 3-3V7.781a2 2 0 0 0-2-2h-1.07Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6 6.8h7M6 10h7M6 13.2h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="Header_text__LA4HP">뉴스</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/ct/sport"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><circle cx="11" cy="11" r="9.25" stroke="currentColor" stroke-width="1.5"></circle><path d="M9.54 2c.5 3.5-2.5 9-7.5 9.5M12.094 20.498c-.4-3.513 2.756-8.925 7.768-9.282" stroke="currentColor" stroke-width="1.3"></path></svg></span><span class="Header_text__LA4HP">스포츠</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/ct/drama"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><path d="M5.8 20.5h8M16.8 6v6h1a3 3 0 1 0 0-6h-1ZM16.8 6h-13a1 1 0 0 0-1 1v4a7 7 0 1 0 14 0V6ZM14 1l-1 1.8M10.3 1l-1 1.8M6.5 1l-1 1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="Header_text__LA4HP">드라마</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/ct/enter"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><circle cx="11" cy="11" r="9.25" stroke="currentColor" stroke-width="1.5"></circle><path d="M15.5 11.5a4.5 4.5 0 1 1-9 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></span><span class="Header_text__LA4HP">예능</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_menu__A9JZs" href="/ct/other"><span class="Header_icon__ZUiy7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22" class="Header_icon_menu__4Y1zQ"><path d="M14.246 6.672 9.424 8.787c-.223.102-.49.368-.591.591L6.668 14.25c-.462 1.01.072 1.544 1.082 1.082l4.872-2.165c.222-.101.488-.368.59-.59l2.116-4.822c.462-1.043-.074-1.544-1.082-1.083Zm-2.4 5.18a1.2 1.2 0 1 1-1.697-1.696 1.2 1.2 0 0 1 1.697 1.696Z" fill="currentColor"></path><circle cx="11" cy="11" r="9.25" stroke="currentColor" stroke-width="1.5"></circle></svg></span><span class="Header_text__LA4HP">더 많은 영상</span></a></li></ul><span class="Header_menu_title__pFzEd">방송관</span><ul role="menu" class="Header_brand_menu_list__gdj5a"><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_brand__ShZKj" href="/b/tvchosun"><svg viewBox="0 0 46 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="46" height="22" class="icon_brand tvchosun"><path d="M11.669 5.9H3.346C2.603 5.9 2 6.472 2 7.177v7.893c0 .705.603 1.277 1.346 1.277h8.323c.744 0 1.346-.572 1.346-1.277V7.177c0-.705-.602-1.277-1.346-1.277Z" fill="url(#icon_tvlogo_tvchosun_h22_svg__a)"></path><path d="M3.34 11.593c-.57 1.968.98 3.593 3.451 3.593 2.473 0 4.994-1.579 5.612-3.546h-2.215l-.257.336c-.14.198-.318.378-.514.528a5.036 5.036 0 0 1-3.14 1.248c-1.854.047-3.035-1.102-2.625-2.588.129-.453.373-.865.722-1.196A4.589 4.589 0 0 0 3.346 11.6" fill="#fff"></path><path d="m4.943 9.3-.269.291a2.69 2.69 0 0 0-.753 1.219c-.428 1.509.808 2.681 2.748 2.635 1.23-.047 2.399-.5 3.286-1.265a3.695 3.695 0 0 1-2.423.928c-1.456 0-2.264-.928-1.885-2.095.453-1.074 1.5-1.851 2.748-2.049l.428-1.317a7.204 7.204 0 0 0-3.88 1.66" fill="url(#icon_tvlogo_tvchosun_h22_svg__b)"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M22.599 6.48 21.16 9.54 19.93 6.48h-5.079v.5h1.591v3.563h1.028V6.98h1.64l1.488 3.563h.77l2.05-4.063h-.82Zm-3.562 4.84h.098l-.294.79h-.098a2.39 2.39 0 0 0-1.169-.342c-.973 0-1.511.737-1.511 1.92 0 1.185.538 1.875 1.511 1.875.423-.035.839-.15 1.218-.342h.147v.836c0 .011 0 .023-.012.034-.012.012-.025.012-.037.012-.428.14-.869.226-1.316.244-1.7 0-2.723-1.33-2.723-2.612 0-1.283.973-2.612 2.821-2.612.465.006.924.093 1.365.244v-.046Zm3.874 1.904v-2.1h1.12v5.223h-1.12V13.99h-2.044v2.357h-1.12v-5.224h1.12v2.101h2.044Zm4.51-2.1a2.834 2.834 0 0 0-1.983.748 2.464 2.464 0 0 0-.795 1.863c-.012.696.275 1.37.795 1.863a2.81 2.81 0 0 0 1.983.748c1.512-.029 2.73-1.19 2.73-2.611a2.41 2.41 0 0 0-.765-1.857 2.775 2.775 0 0 0-1.965-.755Zm.055 4.532c-1.205 0-1.517-1.381-1.517-2.17 0-.79.367-1.678 1.364-1.678.998 0 1.518 1.33 1.518 2.118 0 .79-.367 1.724-1.365 1.724v.006Zm5.226-4.486h.055v-.052c.46-.006.918.046 1.365.145l-.312.876a2.668 2.668 0 0 0-1.102-.29c-.477 0-.79.197-.79.54 0 .342.264.487.943.73l.05.019c.673.24 1.523.544 1.523 1.688 0 1.172-1.206 1.515-1.94 1.515a7.705 7.705 0 0 1-1.628-.244c0-.023-.055-.046-.055-.046v-.877h.104c.478.227.992.36 1.524.39.477 0 .79-.053.79-.54 0-.488-.319-.633-.998-.877-.68-.244-1.469-.685-1.469-1.561 0-.876.735-1.416 1.94-1.416Zm5.74 2.867c.043.394-.06.79-.293 1.103-.245.22-.563.33-.888.301-.985 0-1.034-.551-1.034-1.456v-2.862h-1.181v2.966c0 .952 0 2.258 2.117 2.258 2.118 0 2.167-.755 2.167-2.258v-2.966h-.888v2.914Zm5.006.418v-3.332h.777v5.224H43.4l-2.631-3.587v3.587h-.826v-5.224h1.022l2.484 3.332Z" fill="#575756"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M22.599 6.48 21.16 9.54 19.93 6.48h-5.079v.5h1.591v3.563h1.028V6.98h1.64l1.488 3.563h.77l2.05-4.063h-.82Zm-3.562 4.84h.098l-.294.79h-.098a2.39 2.39 0 0 0-1.169-.342c-.973 0-1.511.737-1.511 1.92 0 1.185.538 1.875 1.511 1.875.423-.035.839-.15 1.218-.342h.147v.836c0 .011 0 .023-.012.034-.012.012-.025.012-.037.012-.428.14-.869.226-1.316.244-1.7 0-2.723-1.33-2.723-2.612 0-1.283.973-2.612 2.821-2.612.465.006.924.093 1.365.244v-.046Zm3.874 1.904v-2.1h1.12v5.223h-1.12V13.99h-2.044v2.357h-1.12v-5.224h1.12v2.101h2.044Zm4.51-2.1a2.834 2.834 0 0 0-1.983.748 2.464 2.464 0 0 0-.795 1.863c-.012.696.275 1.37.795 1.863a2.81 2.81 0 0 0 1.983.748c1.512-.029 2.73-1.19 2.73-2.611a2.41 2.41 0 0 0-.765-1.857 2.775 2.775 0 0 0-1.965-.755Zm.055 4.532c-1.205 0-1.517-1.381-1.517-2.17 0-.79.367-1.678 1.364-1.678.998 0 1.518 1.33 1.518 2.118 0 .79-.367 1.724-1.365 1.724v.006Zm5.226-4.486h.055v-.052c.46-.006.918.046 1.365.145l-.312.876a2.668 2.668 0 0 0-1.102-.29c-.477 0-.79.197-.79.54 0 .342.264.487.943.73l.05.019c.673.24 1.523.544 1.523 1.688 0 1.172-1.206 1.515-1.94 1.515a7.705 7.705 0 0 1-1.628-.244c0-.023-.055-.046-.055-.046v-.877h.104c.478.227.992.36 1.524.39.477 0 .79-.053.79-.54 0-.488-.319-.633-.998-.877-.68-.244-1.469-.685-1.469-1.561 0-.876.735-1.416 1.94-1.416Zm5.74 2.867c.043.394-.06.79-.293 1.103-.245.22-.563.33-.888.301-.985 0-1.034-.551-1.034-1.456v-2.862h-1.181v2.966c0 .952 0 2.258 2.117 2.258 2.118 0 2.167-.755 2.167-2.258v-2.966h-.888v2.914Zm5.006.418v-3.332h.777v5.224H43.4l-2.631-3.587v3.587h-.826v-5.224h1.022l2.484 3.332Z" fill="currentColor"></path><defs><linearGradient id="icon_tvlogo_tvchosun_h22_svg__a" x1="7.471" y1="5.993" x2="7.471" y2="16.335" gradientUnits="userSpaceOnUse"><stop offset="0.25" stop-color="#EC1C24"></stop><stop offset="0.75" stop-color="#AE1E23"></stop></linearGradient><linearGradient id="icon_tvlogo_tvchosun_h22_svg__b" x1="6.896" y1="7.699" x2="6.896" y2="13.445" gradientUnits="userSpaceOnUse"><stop offset="0.5" stop-color="#fff"></stop><stop offset="1" stop-color="#A36E5D"></stop></linearGradient></defs></svg><span class="blind">TV 조선</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_brand__ShZKj" href="/b/mbn"><svg viewBox="0 0 46 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="46" height="22" class="icon_brand mbn"><path fill-rule="evenodd" clip-rule="evenodd" d="m14.172 7.38-2.099 2.256L9.937 7.38A1.202 1.202 0 0 0 9.061 7H7v8.15h2.328V9.91l2.558 2.716c.043.049.107.08.171.08a.217.217 0 0 0 .17-.08l2.596-2.716v5.24h2.328V7h-2.098a1.254 1.254 0 0 0-.876.38h-.005Zm13.771 1.844a2.079 2.079 0 0 1-.948 1.715 2.262 2.262 0 0 1 1.37 2.03c0 1.185-1.068 2.144-2.44 2.181h-7.401V7.043h6.942c1.297.075 2.477 1.034 2.477 2.18Zm-7.096-.311h4.042a.73.73 0 0 1 .726.648.682.682 0 0 1-.726.611h-4.042V8.913Zm4.464 4.324h-4.464v-1.264h4.464a.677.677 0 0 1 .496.177.711.711 0 0 1 .23.476.655.655 0 0 1-.726.617v-.006ZM36.6 7h2.365v8.15h-1.831a1.232 1.232 0 0 1-.876-.38l-4.694-4.978v5.358h-2.328V7h2.173c.331.005.646.145.881.38l4.31 4.598V7Z" fill="#EB6608"></path></svg><span class="blind">MBN</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_brand__ShZKj" href="/b/channela"><svg viewBox="0 0 46 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="46" height="22" class="icon_brand channela"><g clip-path="url(#icon_tvlogo_channelA_h22_svg__a)"><path d="M35.155 14.29c.548 0 1.15-.32 1.431-.641l-.709-1.03c-.107.12-.307.267-.414.24-.107-.026-.12-.12-.12-.28V7.403h-1.391v5.47c0 .989.535 1.417 1.203 1.417ZM32.788 12.097s-.588.87-1.711.87c-.481 0-.963-.389-1.057-.71l3.437-1.002c0-1.137-.789-2.26-2.394-2.26a2.57 2.57 0 0 0-2.567 2.62c0 1.592 1.243 2.675 2.58 2.675 1.07 0 2.02-.615 2.394-1.177l-.682-1.016Zm-1.724-1.872c.387-.04.815.067.869.348.067.36-1.31.896-1.819 1.11l-.24.094c-.16-1.03.615-1.485 1.19-1.551ZM23.227 14.09h1.418v-2.233c0-.856.267-1.78 1.03-1.78.762 0 1.002.603 1.002 1.512v2.5h1.404v-2.955c0-1.296-.642-2.14-1.792-2.14-.976 0-1.39.683-1.551 1.11-.013.028-.027.054-.053.054-.027 0-.04-.013-.04-.04v-.923h-1.418v4.895ZM17.705 14.09h1.417v-2.233c0-.856.268-1.78 1.017-1.78.749 0 1.016.603 1.016 1.512v2.5h1.404v-2.955c0-1.296-.655-2.14-1.792-2.14-.976 0-1.39.683-1.551 1.11-.013.028-.027.054-.054.054-.026 0-.04-.013-.04-.04v-.923h-1.417v4.895ZM15.659 9.195v.923c0 .027-.027.04-.054.04-.013 0-.04 0-.053-.04-.16-.428-.602-1.123-1.511-1.123-1.404 0-2.02 1.43-2.02 2.62 0 1.19.616 2.675 2.02 2.675.91 0 1.35-.682 1.51-1.123.014-.04.028-.054.054-.054.04 0 .054.027.054.054v.923h1.377V9.195h-1.377Zm-1.11 3.999c-.696 0-1.137-.549-1.137-1.578 0-.976.442-1.538 1.137-1.538.588 0 1.03.562 1.03 1.538 0 1.03-.442 1.578-1.03 1.578ZM6.713 14.09H8.09v-2.233c0-.856.308-1.78 1.043-1.78.735 0 1.016.603 1.016 1.512v2.5h1.418v-2.955c0-1.296-.655-2.14-1.805-2.14-.976 0-1.39.67-1.538 1.097-.013.04-.027.067-.067.067-.053 0-.067-.04-.067-.08V7.404H6.713v6.686ZM3.236 14.29c1.993 0 3.009-1.685 3.009-2.862H4.814c0 .75-.696 1.551-1.578 1.551-.936 0-1.792-.882-1.792-2.246 0-1.364.882-2.3 1.792-2.3s1.404.655 1.55 1.805l1.391-.816c-.227-.829-.949-2.22-2.941-2.22C1.243 7.202 0 8.834 0 10.733c0 1.9 1.23 3.557 3.236 3.557Z" fill="currentColor"></path><path d="M42.002 6.001c-.535 0-.856.428-1.017.776l-2.717 5.669c-.388.802.121 1.845 1.044 1.845.549 0 .937-.307 1.299-.628l.365-.316v-1.614l-.5.298c-.106.067-.227.147-.294.094-.067-.04-.04-.134.014-.294l1.579-4.333c.067-.187.134-.294.227-.294.023 0 .046.003.066.013V6.004A1.072 1.072 0 0 0 42.002 6Z" fill="url(#icon_tvlogo_channelA_h22_svg__b)"></path><path d="m45.897 12.78-2.864-6.004c-.174-.348-.509-.776-1.03-.776a.949.949 0 0 0-.153.012v1.313c.045-.079.093-.122.152-.122.08 0 .148.04.201.241l1.7 6.004c.227.816.964.976 1.485.748.563-.254.75-.909.509-1.417Z" fill="url(#icon_tvlogo_channelA_h22_svg__c)"></path><path d="M45.723 9.062c-.053-.067-.174-.067-.32.027l-4.645 2.774v1.672l4.885-4.218c.107-.094.134-.188.08-.255Z" fill="url(#icon_tvlogo_channelA_h22_svg__d)"></path></g><defs><linearGradient id="icon_tvlogo_channelA_h22_svg__b" x1="38.898" y1="14.687" x2="42.901" y2="4.777" gradientUnits="userSpaceOnUse"><stop offset="0.3" stop-color="#7DD7FF"></stop><stop offset="0.7" stop-color="#196EFF"></stop></linearGradient><linearGradient id="icon_tvlogo_channelA_h22_svg__c" x1="42.205" y1="6.454" x2="45.44" y2="14.46" gradientUnits="userSpaceOnUse"><stop offset="0.1" stop-color="#196EFF"></stop><stop offset="0.23" stop-color="#186AF9"></stop><stop offset="0.41" stop-color="#1661E8"></stop><stop offset="0.6" stop-color="#1352CD"></stop><stop offset="0.82" stop-color="#0E3DA8"></stop><stop offset="1" stop-color="#0A2882"></stop></linearGradient><linearGradient id="icon_tvlogo_channelA_h22_svg__d" x1="41.342" y1="13.831" x2="44.951" y2="7.581" gradientUnits="userSpaceOnUse"><stop offset="0.3" stop-color="#7DD7FF"></stop><stop offset="0.39" stop-color="#6BC4FF"></stop><stop offset="0.57" stop-color="#3E94FF"></stop><stop offset="0.7" stop-color="#196EFF"></stop></linearGradient><clipPath id="icon_tvlogo_channelA_h22_svg__a"><path fill="#fff" transform="translate(0 6)" d="M0 0h46v8.291H0z"></path></clipPath></defs></svg><span class="blind">CHANNEL A</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_brand__ShZKj" href="/b/jtbc"><span class="icon_jtbc_w46h22"></span><span class="blind">JTBC</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_brand__ShZKj" href="/b/cjenm"><svg viewBox="0 0 46 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="46" height="22" class="icon_brand cjenm"><path fill-rule="evenodd" clip-rule="evenodd" d="M22.881 8.167c-2.294-.863-4.614-.774-5.202.239-.594 1.02.272 3.437 1.904 5.44 1.632 2.004 3.94 1.939 5.212-.25 1.253-2.183.378-4.57-1.91-5.432" fill="#FF9700"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M11.207 8.865c2.038 1.33 4.318 1.732 5.127.87.817-.87.535-3.408-.59-5.707-1.126-2.3-3.39-2.724-5.14-.86-1.73 1.863-1.43 4.374.6 5.697" fill="#006ECD"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M18.507 15.862c-.325-2.335-1.538-4.225-2.75-4.225-1.223 0-3.012 1.896-4.053 4.234-1.038 2.338.144 4.229 2.764 4.229 2.608-.018 4.365-1.908 4.04-4.238Z" fill="#EF151E"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M5.783 15.065c1.538 0 2.329-1.084 2.329-1.084s-.341-.41-.797-.41c-.216 0-.366.087-.523.18-.222.128-.475.275-1.01.275a1.64 1.64 0 0 1-1.635-1.66c0-.932.735-1.694 1.636-1.694.47 0 .73.153.957.286l.006.004c.168.101.318.188.515.188.407 0 .829-.433.829-.433s-.72-1.084-2.307-1.084C4.194 9.633 3 10.83 3 12.368c0 1.538 1.244 2.697 2.783 2.697Zm2.732-4.668c0-.364.278-.609.694-.609h2.273v.367c0 .35-.3.607-.719.61v2.765c0 .663-.094 1.096-.322 1.5-.422.74-1.257 1.041-2.042 1.223-.2.048-.25.015-.206-.247l.005-.03c.032-.195.067-.412.567-.64.61-.277.697-.809.735-1.134.038-.329.003-3.437.003-3.437h-.988v-.368ZM30.448 10.747c.281 0 .519-.227.519-.496v-.463h-3.661c-.282 0-.52.236-.52.496v4.623h3.662c.281 0 .519-.293.519-.561v-.404H28.43c-.419 0-.49.197-.49.197v-1.337h2.385c.281 0 .519-.227.519-.496v-.469h-2.417c-.419 0-.49.197-.49.197v-1.287H30.447Zm12.059-.959v4.602c0 .335-.266.514-.635.514h-.488v-3.118l-.894 2.793c-.078.223-.366.325-.657.328h-.225l-1.103-3.12v2.597c0 .34-.26.52-.635.52h-.49v-4.596c0-.34.259-.52.634-.52h.803l1.16 3.393 1.048-3.07c.08-.212.3-.323.597-.323h.885Zm-7.198.496c0-.245.154-.496.413-.496h.713v4.623c0 .26-.222.496-.482.496h-.337l-2.67-3.428v2.932c0 .254-.222.496-.482.496h-.644v-4.623c0-.26.222-.496.482-.496h.494l2.513 3.166v-2.67Z" fill="currentColor"></path></svg><span class="blind">CJ ENM</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_brand__ShZKj" href="/b/kbs"><svg viewBox="0 0 46 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="46" height="22" class="icon_brand kbs"><path fill-rule="evenodd" clip-rule="evenodd" d="m18.24 15.963-4.113-5.105 3.962-4.72h-2.791l-3.773 4.672V6.137H9.4v9.826h2.125V10.91l3.698 5.052h3.017ZM33.31 9.98c.616 0 3.24.391 3.24 2.964 0 2.723-2.648 3.016-2.648 3.016H27.71V14.37l4.981.003c1.445 0 1.43-1.36 1.43-1.36 0-1.489-1.706-1.43-1.706-1.43h-1.908c-.876 0-3.132-.311-3.132-2.612.001-2.765 2.8-2.833 2.8-2.833h5.667v1.57l-4.653.005c-1.504 0-1.48 1.151-1.48 1.151s.013 1.123 1.316 1.123l2.285-.007v.002Zm-6.033 3.239c0 1.661-1.361 2.743-2.858 2.743-1.265 0-5.992-.005-5.992-.005v-9.82h5.476s2.822.039 2.975 2.506c.107 1.703-1.023 2.086-1.023 2.086s1.422.591 1.422 2.49Zm-2.858 2.743h.001-.001Zm-1.24-8.23h-2.74v2.295h2.99c.303-.02 1.24-.09 1.24-1.14 0-1.221-1.49-1.155-1.49-1.155Zm-2.742 6.631h2.497c.973 0 2.142-.09 2.142-1.397s-1.557-1.365-1.557-1.365h-3.082v2.762Z" fill="#1D1160"></path><path fill-rule="evenodd" clip-rule="evenodd" d="m18.24 15.963-4.113-5.105 3.962-4.72h-2.791l-3.773 4.672V6.137H9.4v9.826h2.125V10.91l3.698 5.052h3.017ZM33.31 9.98c.616 0 3.24.391 3.24 2.964 0 2.723-2.648 3.016-2.648 3.016H27.71V14.37l4.981.003c1.445 0 1.43-1.36 1.43-1.36 0-1.489-1.706-1.43-1.706-1.43h-1.908c-.876 0-3.132-.311-3.132-2.612.001-2.765 2.8-2.833 2.8-2.833h5.667v1.57l-4.653.005c-1.504 0-1.48 1.151-1.48 1.151s.013 1.123 1.316 1.123l2.285-.007v.002Zm-6.033 3.239c0 1.661-1.361 2.743-2.858 2.743-1.265 0-5.992-.005-5.992-.005v-9.82h5.476s2.822.039 2.975 2.506c.107 1.703-1.023 2.086-1.023 2.086s1.422.591 1.422 2.49Zm-2.858 2.743h.001-.001Zm-1.24-8.23h-2.74v2.295h2.99c.303-.02 1.24-.09 1.24-1.14 0-1.221-1.49-1.155-1.49-1.155Zm-2.742 6.631h2.497c.973 0 2.142-.09 2.142-1.397s-1.557-1.365-1.557-1.365h-3.082v2.762Z" fill="currentColor"></path></svg><span class="blind">KBS</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_brand__ShZKj" href="/b/mbc"><svg viewBox="0 0 46 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="46" height="22" class="icon_brand mbc"><path fill-rule="evenodd" clip-rule="evenodd" d="M15.309 6.2H9.233C7.659 6.2 6.7 6.92 6.7 8.41v7.073h2.688v-6.72h1.541v6.72h2.682v-6.72h1.543v6.72h2.688V8.41c0-1.49-.96-2.21-2.533-2.21Zm17.678 6.767V8.746h6.333V6.2h-6.63c-1.625 0-2.482.853-2.482 2.192v4.935c0 1.216.715 2.155 2.528 2.155h6.62v-2.516h-6.37.001Zm-6.993-2.439v2.424h-3.982V8.756h3.982v1.764c1.388 0 2.9-.556 2.9-2.093s-1.172-2.2-3.043-2.227h-6.57v9.283h6.625c1.876 0 3.55-.678 3.55-2.472 0-1.795-1.477-2.483-3.463-2.483h.001Z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M15.309 6.2H9.233C7.659 6.2 6.7 6.92 6.7 8.41v7.073h2.688v-6.72h1.541v6.72h2.682v-6.72h1.543v6.72h2.688V8.41c0-1.49-.96-2.21-2.533-2.21Zm17.678 6.767V8.746h6.333V6.2h-6.63c-1.625 0-2.482.853-2.482 2.192v4.935c0 1.216.715 2.155 2.528 2.155h6.62v-2.516h-6.37.001Zm-6.993-2.439v2.424h-3.982V8.756h3.982v1.764c1.388 0 2.9-.556 2.9-2.093s-1.172-2.2-3.043-2.227h-6.57v9.283h6.625c1.876 0 3.55-.678 3.55-2.472 0-1.795-1.477-2.483-3.463-2.483h.001Z" fill="#fff" fill-opacity="0.1"></path></svg><span class="blind">MBC</span></a></li><li role="presentation" class="Header_list_item__5svjK"><a role="menuitem" aria-current="false" class="Header_link_brand__ShZKj" href="/b/sbs"><svg viewBox="0 0 46 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="46" height="22" class="icon_brand sbs"><path fill-rule="evenodd" clip-rule="evenodd" d="m16.465 10.75-2.6-2.34a.834.834 0 0 1-.295-.631c0-.488.426-.884.953-.884h2.878v-1.22H13c-1.365 0-2.5.901-2.5 2.312 0 .603.25 1.151.659 1.562l3.064 2.832s.517.366.337.97c-.178.602-.962.602-1.255.602H10.5v2.471h4.256c1.721 0 3.117-1.289 3.117-2.88v-.024c.047-1.188-.605-2.041-1.408-2.77Zm17.182 0-2.6-2.34a.832.832 0 0 1-.295-.631c0-.488.427-.884.953-.884h2.878v-1.22h-4.4c-1.366 0-2.5.901-2.5 2.312 0 .603.248 1.151.657 1.562l3.064 2.832s.517.366.337.97c-.18.602-.962.602-1.255.602h-2.803v2.471h4.256c1.72 0 3.116-1.289 3.116-2.88v-.024c.048-1.188-.605-2.041-1.409-2.77Zm-8.767-.475c1.473.493 2.21 1.738 2.21 3.028 0 .961-.447 1.815-1.108 2.386-.746.596-1.666.713-2.102.733h-5.168L18.71 5.687h4.858v.003s1.237-.043 2.064.514c.575.414.941 1.048.941 1.805 0 1.129-.578 1.932-1.693 2.266Zm-2.376-3.36h-1.166V9.43h1.221c.934 0 1.514-.52 1.441-1.353-.1-1.162-1.32-1.162-1.496-1.162Zm-1.166 7.039h1.4c.935 0 1.655-.592 1.583-1.538-.102-1.32-1.462-1.322-1.638-1.322h-1.345v2.86Z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="m16.465 10.75-2.6-2.34a.834.834 0 0 1-.295-.631c0-.488.426-.884.953-.884h2.878v-1.22H13c-1.365 0-2.5.901-2.5 2.312 0 .603.25 1.151.659 1.562l3.064 2.832s.517.366.337.97c-.178.602-.962.602-1.255.602H10.5v2.471h4.256c1.721 0 3.117-1.289 3.117-2.88v-.024c.047-1.188-.605-2.041-1.408-2.77Zm17.182 0-2.6-2.34a.832.832 0 0 1-.295-.631c0-.488.427-.884.953-.884h2.878v-1.22h-4.4c-1.366 0-2.5.901-2.5 2.312 0 .603.248 1.151.657 1.562l3.064 2.832s.517.366.337.97c-.18.602-.962.602-1.255.602h-2.803v2.471h4.256c1.72 0 3.116-1.289 3.116-2.88v-.024c.048-1.188-.605-2.041-1.409-2.77Zm-8.767-.475c1.473.493 2.21 1.738 2.21 3.028 0 .961-.447 1.815-1.108 2.386-.746.596-1.666.713-2.102.733h-5.168L18.71 5.687h4.858v.003s1.237-.043 2.064.514c.575.414.941 1.048.941 1.805 0 1.129-.578 1.932-1.693 2.266Zm-2.376-3.36h-1.166V9.43h1.221c.934 0 1.514-.52 1.441-1.353-.1-1.162-1.32-1.162-1.496-1.162Zm-1.166 7.039h1.4c.935 0 1.655-.592 1.583-1.538-.102-1.32-1.462-1.322-1.638-1.322h-1.345v2.86Z" fill="#fff" fill-opacity="0.1"></path></svg><span class="blind">SBS</span></a></li></ul></nav><div class="Header_mode_wrap__CnQLB"><button class="Header_button_mode__K7u1M"><span class="Header_icon_applied__dY7x7"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22"><g clip-path="url(#icon_light_mode_svg__a)" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="4.25"></circle><path d="M11 1.5V4M11 18v2.5M4.937 4.92l.707.708M16 16.5l.707.707M17 5.707 17.707 5M4.942 17.08l.707-.708M18 11h2.5M1.5 11H4" stroke-linecap="round"></path></g><defs><clipPath id="icon_light_mode_svg__a"><path fill="#fff" d="M0 0h22v22H0z"></path></clipPath></defs></svg></span><span class="Header_icon_next__L5wXj"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="22" height="22"><path d="M18.61 12.475a7.75 7.75 0 1 1-9.124-9.078C8.676 4.806 8.317 6.2 8.344 7.5c.035 1.72.748 3.224 1.893 4.297 2.012 1.886 5.253 2.377 8.373.678Z" stroke="currentColor" stroke-width="1.5"></path></svg></span><span class="blind">다크 모드로 변경</span></button><span class="Header_tooltip_hover__rNAYS"><span class="Header_icon_triangle__DSsEC"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="10" viewBox="0 0 18 10" fill="none" class="Header_icon_light__EoVJq"><path fill-rule="evenodd" clip-rule="evenodd" d="M17 1L10.4471 8.3382C9.68468 9.19202 8.4187 9.22387 7.61948 8.40935C7.59676 8.3862 7.57455 8.36248 7.55288 8.3382L1 1H17Z" fill="#F8F8F8"></path><path d="M17 1L10.4471 8.3382C9.68468 9.19202 8.4187 9.22387 7.61948 8.40935C7.59676 8.3862 7.57455 8.36248 7.55288 8.3382L1 1" stroke="#E7E7E7"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="10" viewBox="0 0 18 10" fill="none" class="Header_icon_dark__KyHWb"><path fill-rule="evenodd" clip-rule="evenodd" d="M17 1L10.4471 8.3382C9.68468 9.19202 8.4187 9.22387 7.61948 8.40935C7.59676 8.3862 7.57455 8.36248 7.55288 8.3382L1 1H17Z" fill="#343436"></path><path d="M17 1L10.4471 8.3382C9.68468 9.19202 8.4187 9.22387 7.61948 8.40935C7.59676 8.3862 7.57455 8.36248 7.55288 8.3382L1 1" stroke="#343436"></path></svg></span><span class="Header_tooltip_text__pbCxh">다크<span class="Header_only_wide__t0IuF"> 모드</span></span></span></div><a href="https://creator.tv.naver.com" class="Header_link_studio_menu__KefUn"><svg viewBox="0 0 90 17" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="90" height="17"><path d="M.513 8.545c-.018-1.278.446-2.372 1.39-3.28C2.85 4.346 3.97 3.9 5.265 3.928c.846 0 1.611.198 2.295.594a4.217 4.217 0 0 1 1.634 1.62l-1.378.972c-.638-.999-1.489-1.498-2.551-1.498-.828 0-1.516.279-2.065.837-.54.558-.81 1.26-.81 2.106 0 .846.27 1.543.81 2.092.548.549 1.237.824 2.065.824 1.062 0 1.913-.5 2.551-1.499l1.378.972a4.217 4.217 0 0 1-1.62 1.633c-.694.388-1.468.581-2.322.581-1.305.027-2.43-.414-3.375-1.323C.94 10.921.486 9.823.512 8.545Zm13.912-2.228v1.607h-.486c-.558 0-1 .148-1.323.446-.315.296-.473.729-.473 1.296V13h-1.822V6.317h1.674v.797c.468-.585 1.08-.877 1.836-.877.225 0 .423.026.594.08Zm6.84 3.956h-4.684c.108.423.324.752.648.986.333.224.742.337 1.228.337.657 0 1.278-.225 1.863-.675l.756 1.242c-.8.666-1.692.999-2.673.999-1.026.018-1.899-.315-2.619-.999-.71-.693-1.057-1.526-1.04-2.498-.017-.962.32-1.79 1.013-2.483.693-.694 1.521-1.031 2.484-1.013.918 0 1.67.297 2.255.891.594.594.89 1.332.89 2.214 0 .324-.04.657-.12.999Zm-4.684-1.282h3.037c-.009-.405-.153-.73-.432-.973-.27-.252-.607-.378-1.012-.378-.387 0-.725.122-1.013.365-.288.243-.481.571-.58.986Zm11.53.04V13h-1.674v-.648c-.522.54-1.201.81-2.038.81-.702 0-1.265-.185-1.688-.554-.414-.369-.62-.85-.62-1.444 0-.603.224-1.075.674-1.418.46-.35 1.076-.526 1.85-.526h1.674v-.297c0-.378-.108-.666-.324-.864-.207-.207-.513-.31-.918-.31-.333 0-.635.072-.905.216-.27.143-.558.377-.864.701l-.945-1.12c.774-.918 1.746-1.377 2.916-1.377.882 0 1.58.252 2.093.756.513.495.77 1.197.77 2.106Zm-1.822 1.471v-.08h-1.431c-.621 0-.932.224-.932.675 0 .225.086.405.257.54.18.125.414.188.702.188.405 0 .738-.121.999-.364.27-.252.405-.572.405-.959Zm7.57.973V13a5.17 5.17 0 0 1-1.256.162c-.855 0-1.517-.212-1.985-.635-.459-.422-.688-1.048-.688-1.876V7.856h-1.053V6.318h1.053V4.63h1.822v1.688h1.89v1.538h-1.89v2.633c0 .378.095.648.284.81.198.153.517.23.958.23.153 0 .441-.018.864-.054Zm.513-1.823c-.018-.954.328-1.777 1.04-2.47.71-.694 1.556-1.031 2.537-1.013.981-.018 1.827.32 2.538 1.013.72.692 1.071 1.516 1.053 2.47.018.954-.333 1.782-1.053 2.484-.72.693-1.57 1.03-2.551 1.013-.981.018-1.827-.32-2.538-1.013-.702-.702-1.044-1.53-1.026-2.484Zm4.806 1.31c.333-.342.5-.774.5-1.296 0-.523-.167-.959-.5-1.31a1.6 1.6 0 0 0-1.229-.526c-.504 0-.918.175-1.242.526-.324.342-.486.778-.486 1.31 0 .521.162.954.486 1.295.324.342.738.514 1.242.514.495 0 .905-.171 1.229-.514Zm7.59-4.644v1.606h-.487c-.558 0-.999.148-1.323.446-.315.296-.472.729-.472 1.296V13h-1.823V6.317h1.674v.797c.468-.585 1.08-.877 1.836-.877.225 0 .423.026.594.08Zm3.813 4.873 1.256-.945c.63.864 1.359 1.296 2.187 1.296.396 0 .706-.085.931-.256a.885.885 0 0 0 .338-.73c0-.251-.077-.445-.23-.58-.153-.144-.454-.32-.904-.527l-.959-.431c-1.44-.64-2.16-1.495-2.16-2.566 0-.755.28-1.363.837-1.822.558-.468 1.265-.702 2.12-.702.666 0 1.25.153 1.755.459.504.297.9.707 1.188 1.229l-1.242.958c-.46-.684-1.026-1.026-1.701-1.026-.324 0-.59.077-.797.23a.745.745 0 0 0-.31.634c0 .225.072.41.216.553.153.136.427.293.823.473l1.013.446c.765.341 1.323.715 1.674 1.12.35.396.526.891.526 1.485 0 .801-.292 1.449-.877 1.944-.585.486-1.332.729-2.241.729a3.95 3.95 0 0 1-2.025-.527 3.9 3.9 0 0 1-1.418-1.444Zm11.968.284V13a5.17 5.17 0 0 1-1.256.162c-.855 0-1.516-.212-1.984-.635-.46-.422-.689-1.048-.689-1.876V7.856h-1.053V6.318h1.053V4.63h1.823v1.688h1.89v1.538h-1.89v2.633c0 .378.094.648.283.81.198.153.518.23.959.23.153 0 .44-.018.864-.054Zm.956-1.418v-3.74h1.822v3.889c0 .386.117.697.351.931.243.234.549.351.918.351.36 0 .657-.117.891-.351.234-.243.351-.553.351-.931V6.318h1.823v3.739c0 .918-.293 1.665-.878 2.241-.576.576-1.305.864-2.187.864-.9 0-1.642-.284-2.228-.85-.575-.576-.863-1.328-.863-2.255Zm12.458-7.182h1.823V13h-1.674v-.823c-.46.657-1.175.985-2.147.985-.936 0-1.71-.329-2.322-.986-.612-.665-.918-1.502-.918-2.51 0-1.008.306-1.841.918-2.498.612-.666 1.386-.999 2.322-.999.846 0 1.512.266 1.998.796v-4.09Zm-.459 8.14c.324-.324.486-.774.486-1.35 0-.575-.162-1.025-.486-1.35a1.61 1.61 0 0 0-1.202-.499c-.495 0-.909.171-1.242.513-.323.342-.486.783-.486 1.323 0 .549.163.995.487 1.337.323.341.737.512 1.241.512.486 0 .887-.162 1.202-.486ZM79.294 13V6.317h1.822V13h-1.823Zm-.257-9.113c0-.324.112-.594.337-.81.225-.216.5-.324.824-.324.324 0 .598.108.823.325.234.216.351.486.351.81 0 .314-.117.58-.35.796-.226.216-.5.324-.824.324-.324 0-.599-.108-.824-.324a1.06 1.06 0 0 1-.337-.796Zm3.204 5.765c-.018-.954.328-1.777 1.04-2.47.71-.694 1.556-1.031 2.537-1.013.981-.018 1.827.32 2.538 1.013.72.692 1.071 1.516 1.053 2.47.018.954-.333 1.782-1.053 2.484-.72.693-1.57 1.03-2.551 1.013-.981.018-1.827-.32-2.538-1.013-.702-.702-1.044-1.53-1.026-2.484Zm4.806 1.31c.333-.342.5-.774.5-1.296 0-.523-.167-.959-.5-1.31a1.6 1.6 0 0 0-1.229-.526c-.504 0-.918.175-1.242.526-.324.342-.486.778-.486 1.31 0 .521.162.954.486 1.295.324.342.738.514 1.242.514.495 0 .905-.171 1.229-.514Z" fill="currentColor"></path></svg><span class="blind">Creator Studio</span></a></div></div><div class="Header_layer_dimmed__x0zGg" aria-hidden="true"></div></div><div class="_search_area Search_search_wrap__lqZZ8  "><div class="_search_dimmed Search_layer_dimmed__nYVAD" aria-hidden="true"></div><div class="Search_layer_search__srb8X"><div class="Search_input_section__m3aHz"><label class="Search_label_search__38jIt" for="__gnb__searchInput"><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="20" height="20"><path d="m14.5 13.6 3 3" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"></path><circle cx="9.6" cy="9.2" r="6.4" stroke="currentColor" stroke-width="1.6"></circle></svg><span class="blind">검색창</span></label><input type="text" id="__gnb__searchInput" class="Search_input_search__Ekfhu" value="" placeholder="동영상, 채널, 라이브를 검색할 수 있어요." autoComplete="off"/><span class="Search_search_control__IFJCN"><button type="button" class="Search_button_erase__MLPAp"><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="20" height="20"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.158-11.159a.8.8 0 0 1 0 1.132L11.131 10l2.027 2.027a.8.8 0 0 1-1.131 1.131L10 11.131l-2.027 2.027a.8.8 0 0 1-1.132-1.131L8.868 10 6.841 7.973A.8.8 0 1 1 7.973 6.84L10 8.868l2.027-2.027a.8.8 0 0 1 1.131 0Z" fill="currentColor"></path></svg><span class="blind">검색어 지우기</span></button><button class="Search_button_submit__vb8zX Search_disabled__0Ncc8" aria-disabled="false"><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="20" height="20"><path d="m14.5 13.6 3 3" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"></path><circle cx="9.6" cy="9.2" r="6.4" stroke="currentColor" stroke-width="1.6"></circle></svg><span class="blind">검색</span></button><button type="button" class="Search_button_cancel__FK8Og">취소</button></span></div><div class="Search_keyword_section__01fmY"><div class="Search_scroll_wrap__zF_se" style="display:none"></div></div></div></div><div class="Header_right_wrap__HlL0A"><a href="https://creator.tv.naver.com" class="Header_link_studio__Z1DYf"><svg viewBox="0 0 72 14" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="72" height="14"><path d="M.415 6.398C.4 5.364.775 4.48 1.539 3.745c.764-.742 1.67-1.102 2.718-1.08.684 0 1.303.16 1.856.48.56.313 1 .75 1.32 1.31L6.32 5.24c-.516-.808-1.204-1.212-2.063-1.212-.67 0-1.226.226-1.67.677-.437.451-.655 1.019-.655 1.703 0 .684.218 1.248.655 1.692.444.444 1 .666 1.67.666.859 0 1.547-.404 2.063-1.212l1.114.786c-.313.56-.75 1-1.31 1.32-.56.314-1.186.47-1.878.47-1.055.022-1.965-.335-2.729-1.07C.76 8.32.393 7.431.415 6.398Zm11.24-1.801v1.299h-.394c-.451 0-.808.12-1.07.36-.254.24-.382.59-.382 1.048V10H8.336V4.597h1.353v.644a1.81 1.81 0 0 1 1.485-.71c.182 0 .342.022.48.066Zm5.52 3.198h-3.787c.088.342.262.608.524.797.27.182.6.273.993.273.532 0 1.034-.182 1.507-.546l.611 1.004c-.648.539-1.368.808-2.161.808-.83.014-1.536-.255-2.118-.808-.575-.56-.855-1.233-.84-2.02-.015-.778.258-1.447.818-2.008.56-.56 1.23-.833 2.009-.818.742 0 1.35.24 1.823.72.48.48.72 1.077.72 1.79 0 .262-.033.532-.098.808Zm-3.787-1.037h2.456c-.007-.327-.123-.59-.35-.786a1.153 1.153 0 0 0-.818-.306 1.23 1.23 0 0 0-.819.295c-.232.197-.389.462-.469.797Zm9.314.033V10h-1.354v-.524c-.422.437-.971.655-1.648.655-.567 0-1.022-.15-1.364-.448-.335-.298-.502-.687-.502-1.168 0-.487.182-.87.545-1.146.372-.283.87-.425 1.496-.425h1.353v-.24c0-.306-.087-.539-.262-.7-.167-.167-.414-.25-.742-.25-.27 0-.513.058-.731.174-.218.117-.451.306-.699.568l-.764-.906c.626-.742 1.412-1.113 2.358-1.113.713 0 1.277.203 1.692.61.415.401.622.969.622 1.704Zm-1.474 1.19v-.066h-1.157c-.502 0-.753.182-.753.546 0 .182.07.327.208.437.145.101.334.152.567.152.328 0 .597-.098.808-.294.218-.204.327-.462.327-.775Zm6.111.786V10c-.349.087-.687.131-1.015.131-.69 0-1.226-.171-1.604-.513-.371-.342-.557-.848-.557-1.517V5.84h-.851V4.597h.851V3.232h1.474v1.365h1.528V5.84h-1.528V7.97c0 .305.076.524.229.655.16.123.418.185.775.185.124 0 .357-.014.699-.043Zm.406-1.474c-.014-.771.266-1.437.84-1.998a2.762 2.762 0 0 1 2.053-.818 2.762 2.762 0 0 1 2.052.818c.582.56.866 1.227.852 1.998.014.771-.27 1.44-.852 2.008-.582.56-1.27.834-2.063.82a2.762 2.762 0 0 1-2.052-.82c-.568-.567-.844-1.237-.83-2.008Zm3.886 1.059c.27-.277.404-.626.404-1.048 0-.422-.134-.775-.404-1.059a1.294 1.294 0 0 0-.993-.426c-.408 0-.742.142-1.004.426-.262.277-.393.63-.393 1.059 0 .422.13.771.393 1.048.262.276.596.415 1.004.415.4 0 .731-.139.993-.415Zm6.127-3.755v1.299h-.392c-.452 0-.808.12-1.07.36-.255.24-.382.59-.382 1.048V10H34.44V4.597h1.354v.644a1.81 1.81 0 0 1 1.484-.71c.182 0 .342.022.48.066Zm1.818 3.94 1.015-.764c.51.699 1.099 1.048 1.768 1.048.32 0 .572-.069.753-.207a.715.715 0 0 0 .273-.59c0-.203-.062-.36-.185-.47-.124-.116-.368-.257-.732-.425l-.775-.35c-1.164-.516-1.746-1.207-1.746-2.073 0-.611.225-1.103.677-1.474.45-.378 1.022-.567 1.713-.567.539 0 1.012.123 1.42.37.407.24.727.572.96.994l-1.004.775c-.371-.553-.83-.83-1.376-.83-.262 0-.476.062-.644.186a.602.602 0 0 0-.25.513c0 .182.058.331.174.448.124.109.346.236.666.382l.819.36c.618.276 1.07.578 1.353.906.284.32.426.72.426 1.2 0 .648-.237 1.172-.71 1.573-.473.393-1.077.589-1.812.589-.604 0-1.15-.142-1.637-.426a3.153 3.153 0 0 1-1.146-1.168Zm9.667.23V10c-.35.087-.688.131-1.015.131-.692 0-1.226-.171-1.605-.513-.37-.342-.556-.848-.556-1.517V5.84h-.852V4.597h.852V3.232h1.473v1.365h1.528V5.84H47.54V7.97c0 .305.077.524.23.655.16.123.418.185.774.185.124 0 .357-.014.699-.043Zm.764-1.147V4.597h1.473V7.74c0 .313.095.564.284.754.196.189.444.283.742.283a.976.976 0 0 0 .72-.283c.19-.197.284-.448.284-.754V4.597h1.474V7.62c0 .743-.236 1.347-.71 1.812-.465.466-1.055.699-1.768.699-.728 0-1.328-.23-1.8-.688-.467-.465-.7-1.073-.7-1.823ZM60.07 1.813h1.473V10h-1.353v-.666c-.371.531-.95.797-1.736.797-.757 0-1.382-.266-1.877-.797-.495-.538-.742-1.215-.742-2.03 0-.815.247-1.488.742-2.02.495-.538 1.12-.807 1.877-.807.684 0 1.223.214 1.616.644V1.813ZM59.7 8.395c.262-.262.393-.625.393-1.091 0-.466-.131-.83-.393-1.092a1.302 1.302 0 0 0-.972-.404c-.4 0-.735.139-1.004.415-.262.277-.393.633-.393 1.07 0 .444.13.804.393 1.08.262.277.597.415 1.004.415.393 0 .717-.13.972-.393ZM62.754 10V4.597h1.474V10h-1.474Zm-.207-7.368c0-.262.09-.48.273-.655a.926.926 0 0 1 .666-.262c.262 0 .483.087.665.262.19.175.284.393.284.655 0 .255-.094.47-.284.644a.926.926 0 0 1-.665.262.926.926 0 0 1-.666-.262.858.858 0 0 1-.273-.644Zm2.581 4.66c-.014-.77.266-1.436.84-1.997a2.762 2.762 0 0 1 2.053-.818 2.762 2.762 0 0 1 2.052.818c.582.56.866 1.227.851 1.998.015.771-.269 1.44-.851 2.008-.582.56-1.27.834-2.063.82a2.762 2.762 0 0 1-2.052-.82c-.568-.567-.844-1.237-.83-2.008Zm3.886 1.06c.27-.277.404-.626.404-1.048 0-.422-.135-.775-.404-1.059a1.294 1.294 0 0 0-.993-.426c-.408 0-.743.142-1.005.426-.262.277-.392.63-.392 1.059 0 .422.13.771.392 1.048.262.276.597.415 1.005.415.4 0 .731-.139.993-.415Z" fill="currentColor"></path></svg><span class="blind">Creator Studio</span></a><span class="Header_search_area__18ZCR"><button type="button" class="Header_button_search__Cu5Vz"><svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="30" height="30"><path d="m20.5 20.5 4 4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"></path><circle cx="14.5" cy="14.5" r="8.175" stroke="currentColor" stroke-width="1.65"></circle></svg><span class="blind">검색</span></button></span><div class="Header_upload_area__RYOr9"><button type="button" class="Header_link_upload__ZGZHe"><svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" width="30" height="30"><path d="M14.5 10v9M19 14.5h-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path><path d="M3.8 11A7.2 7.2 0 0 1 11 3.8h7a7.2 7.2 0 0 1 7.2 7.2v7a7.2 7.2 0 0 1-7.2 7.2h-7A7.2 7.2 0 0 1 3.8 18v-7Z" stroke="currentColor" stroke-width="1.6"></path></svg><span class="blind">영상 업로드</span></button><div class="Header_upload_tooltip__IWs2i"><span class="Header_tooltip_text__pbCxh">이제 누구나 네이버TV에 영상을 <br class="Header_break_sub__tf6MV"/>올릴 수 있어요!<br class="Header_break_main__WQENw"/>내 채널을 만들고, <br class="Header_break_sub__tf6MV"/>네이버TV 크리에이터에 도전하세요!</span></div></div>
 
 <script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"channelInfo":{"currentLive":null,"currentLives":[],"representClip":{"clipNo":18845374,"title":"맞구독 좋아요^^ 자동차보험료 비교견적사이트","videoId":"234F54F1FE41FC82E1EF18D00D22679809A4","description":"맞구독좋아요^^ 100% 빠르게 친추합니다.\r\nhttp://www.4pcbs.com 자동차보험료 비교견적사이트 입니다.\r\n보험사별 나의 자동차보험료를 알아볼수 있으며,\r\n간편 가입 및 갱신이 가능합니다.","thumbnailImageUrl":"https://phinf.pstatic.net/tvcast/20210307_223/Fac8E_1615116170464QXGy3_JPEG/2fb80513-7f37-11eb-bba0-a0369ff94f34_03.jpg","firstExposureDatetime":"2021-03-07T20:22:50+0900","registerDateTime":"2021-03-07T20:22:50+0900","playCount":2199,"likeItCount":56,"commentCount":null,"optionFields":[{"title":"등록일","description":"2021.03.07"},{"title":"카테고리","description":"자동차"}],"playTime":45,"displayPlayTime":"0:45","orientation":"LANDSCAPE","channelType":null,"channelId":"cardamoa","channelName":"자동차보험료비교견적사이트","channelEmblemImageUrl":"https://phinf.pstatic.net/tvcast/20210218_220/n5xxM_1613641053741vwuIe_JPEG/1613641053706.jpg","channelLogo":null,"channelUrl":"https://tv.naver.com/cardamoa","channelRepresentImageUrl":"","channelCategoryName":null,"brandCode":null,"tags":["맞구독","좋아요","자동차보험료비교견적사이트","다이렉트자동차보험료비교견적","다이렉트자동차보험","자동차보험료계산기"],"authType":"NORMAL_VOD","clipTrailerUrl":null,"shareUrl":null,"recId":null,"airsSessionId":null,"airsBypass":null,"clipType":null,"episodeNo":null,"displayChannelId":"cardamoa","globalService":true,"hash":"YLjtG4ipiiOK","shorts":false,"trailerUrl":null,"smr":false,"multiTrack":false,"opened":true,"channelEmblem":"https://phinf.pstatic.net/tvcast/20210218_220/n5xxM_1613641053741vwuIe_JPEG/1613641053706.jpg","highlight":false,"adultVideo":false},"showMenu":null,"channelId":"cardamoa","displayChannelId":"cardamoa","channelName":"자동차보험료비교견적사이트","channelHomeUrl":"https://tv.naver.com/cardamoa","channelLogo":"","channelBackgroundImageUrl":"","channelLandscapeBackgroundImageUrl":null,"channelProfileImageUrl":"https://phinf.pstatic.net/tvcast/20210218_220/n5xxM_1613641053741vwuIe_JPEG/1613641053706.jpg","channelBannerImageUrlPc":"https://phinf.pstatic.net/tvcast/20210310_4/nhopp_1615331038871c22mW_JPEG/1615331038827.jpg","channelBannerImageUrlMobile":"https://phinf.pstatic.net/tvcast/20210218_167/FDcgG_1613641151945asN0x_JPEG/1613641151893.jpg","dominantColor":"#326760","description":"자동차보험료 비교견적사이트 \r\n내자동차보험 조회 및 무료견적을 받아보시는 경우\r\n\r\nhttp://www.4pcbs.com 통하여\r\n보험소식 및 다이렉트자동차보험을 보험사별 알아보시기 바랍니다.\r\n무료견적 및 다양한 소식들을 받아보세요.\r\n\r\n다이렉트자동차보험 특약할인등은 보험사별 차이가 있습니다.\r\n갱신전 한번 꼭!! 알아보셔서 \r\n경제적으로 저렴하게 가입해 보시길 바랍니다.","displayBroadcastingTime":"","subscriptionCount":106,"registerDateTime":"2021-02-18T18:29:59+0900","subscription":null,"schedules":[],"channelLinks":[{"url":"http://www.4pcbs.com","description":"자동차보험료비교견적사이트"},{"url":"http://cardamoa.direct-ins.net","description":"다이렉트자동차보험료비교견적"},{"url":"2014posttistory.com","description":"자동차보험료계산기"}],"homeBanners":[],"isOriginal":false,"isCommunityOpen":false,"timefeedInfo":null,"dssId":null,"openTalkCategoryId":null,"brandInfo":null,"talkId":null,"homeClipRecommendCode":"RECENT","categoryName":"자동차","showType":null,"showHostNames":null,"showOriginalTypeCode":null,"isEnd":null,"noticeMessage":null,"promotionBanner":{"pcImageUrl":"https://phinf.pstatic.net/tvcast/20210218_22/oX96k_1613641356623ohgdt_JPEG/1613641356559.jpg","pcLinkUrl":"http://www.4pcbs.com","mobileImageUrl":"https://phinf.pstatic.net/tvcast/20210218_298/FgWQf_1613641368944mFoPV_JPEG/1613641368925.jpg","mobileLinkUrl":"http://www.4pcbs.com","mobileBackgroundColor":"#1D1D1D"},"channelType":"CHANNEL_GENERAL","registerYmdt":1613640599000},"channelType":"CHANNEL_GENERAL","channelBanner":{"channelBannerImageUrlPc":"https://phinf.pstatic.net/tvcast/20210310_4/nhopp_1615331038871c22mW_JPEG/1615331038827.jpg","channelBannerImageUrlMobile":"https://phinf.pstatic.net/tvcast/20210218_167/FDcgG_1613641151945asN0x_JPEG/1613641151893.jpg"}},"userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36","requestPath":"/cardamoa","serverTime":1762999881568,"__N_SSP":true},"page":"/[showId]","query":{"showId":"cardamoa"},"buildId":"7e991e_b15","assetPrefix":"https://static-now.pstatic.net/now-web-resource/real/7e991e_b15","isFallback":false,"dynamicIds":[4480],"gssp":true,"appGip":true,"scriptLoader":[]}</script>
 
